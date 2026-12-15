@@ -293,7 +293,67 @@ const NUM=[
 ['7','sete',[['M135 50 H265 L180 270','Deitada em cima e desce inclinada.']]],
 ['8','oito',[['M245 88 C245 40 155 40 155 88 C155 132 245 140 245 210 C245 285 155 285 155 210 C155 140 245 132 245 88','Um S que volta e fecha, como um boneco de neve.']]],
 ['9','nove',[['M255 105 C255 62 222 50 200 50 C160 50 140 76 140 105 C140 140 170 160 200 160 C230 160 255 140 255 105 V270','Uma bolinha em cima e uma linha descendo.']]]];
-const LET=Object.fromEntries([...ABC.map(a=>[a[0],a[3]]),...NUM.map(a=>[a[0],a[2]])]);
+/* minúsculas (linha de cima 40, meio 140, base 240, de baixo 330) */
+const BALL=(cx,cy,rx,ry)=>`M${cx+rx} ${cy} A${rx} ${ry} 0 0 0 ${cx-rx} ${cy} A${rx} ${ry} 0 0 0 ${cx+rx} ${cy}`;
+const PAUTA2=P('M100 40 H300 M100 240 H300','stroke-dasharray="6 9" stroke-width="2" opacity=".45"')+P('M100 140 H300 M100 330 H300','stroke-dasharray="3 9" stroke-width="1.5" opacity=".3"');
+const TALL='Uma linha em pé bem alta, lá da linha de cima até a de baixo.',SHORT='Uma linha em pé curtinha, da linha do meio até embaixo.',PING='E um pinguinho em cima!';
+const LOW=[
+['a',[[BALL(198,190,48,50),'Uma bolinha: comece do lado direito e gire para a esquerda.'],['M246 140 V240','Uma linha em pé, grudadinha na bolinha.']]],
+['b',[['M155 40 V240',TALL],[BALL(203,190,48,50),'Uma bolinha embaixo, do lado direito.']]],
+['c',[['M245 160 C228 135 152 132 152 190 C152 250 230 248 247 220','Uma curva pequena, como uma lua.']]],
+['d',[[BALL(197,190,48,50),'Uma bolinha.'],['M245 40 V240','Uma linha em pé bem alta, do lado direito.']]],
+['e',[['M152 190 H246 C246 140 152 135 152 190 C152 250 228 248 245 222','Uma linha deitada no meio e uma curva por cima, que volta para baixo.']]],
+['f',[['M240 62 C225 35 185 38 185 75 V240','Uma bengala: uma curvinha em cima e uma linha descendo.'],['M155 140 H225','Um tracinho deitado na linha do meio.']]],
+['g',[[BALL(197,190,48,50),'Uma bolinha.'],['M245 140 V300 C245 345 165 345 158 305','Uma linha que desce abaixo da linha, com um ganchinho.']]],
+['h',[['M155 40 V240',TALL],['M155 182 C165 135 245 130 245 180 V240','Uma pontezinha do lado.']]],
+['i',[['M200 140 V240',SHORT],['M200 104 v1',PING]]],
+['j',[['M215 140 V300 C215 345 150 345 145 305','Uma linha que desce abaixo da linha, com um ganchinho.'],['M215 104 v1',PING]]],
+['k',[['M160 40 V240',TALL],['M240 140 L160 200','Uma inclinada, até a linha.'],['M188 180 L245 240','Outra inclinada, descendo.']]],
+['l',[['M200 40 V240','Só uma linha em pé bem alta.']]],
+['m',[['M140 140 V240',SHORT],['M140 178 C145 135 200 130 200 178 V240','Uma pontezinha.'],['M200 178 C205 135 260 130 260 178 V240','Outra pontezinha.']]],
+['n',[['M155 140 V240',SHORT],['M155 182 C165 135 245 130 245 180 V240','Uma pontezinha.']]],
+['o',[[BALL(200,190,48,50),'Uma bolinha redondinha.']]],
+['p',[['M155 140 V330','Uma linha em pé que desce abaixo da linha.'],[BALL(203,190,48,50),'Uma bolinha em cima, do lado direito.']]],
+['q',[[BALL(197,190,48,50),'Uma bolinha.'],['M245 140 V330','Uma linha que desce abaixo da linha.']]],
+['r',[['M165 140 V240',SHORT],['M165 182 C175 140 220 132 245 150','Um galhinho para o lado.']]],
+['s',[['M240 158 C225 135 158 135 160 165 C162 192 240 185 242 215 C244 250 168 250 155 225','Uma cobrinha pequena.']]],
+['t',[['M195 70 V222 C195 245 222 245 237 232','Uma linha em pé com uma curvinha no pé.'],['M160 140 H235','Um tracinho deitado na linha do meio.']]],
+['u',[['M155 140 V198 C155 252 245 252 245 198','Desce e faz uma curva.'],['M245 140 V240','Uma linha em pé, do lado.']]],
+['v',[['M150 140 L200 240 L250 140','Desce inclinada e sobe.']]],
+['w',[['M130 140 L165 240 L200 160 L235 240 L270 140','Desce, sobe, desce, sobe.']]],
+['x',[['M152 140 L248 240','Uma inclinada.'],['M248 140 L152 240','Outra, cruzando.']]],
+['y',[['M152 140 L200 240','Uma inclinada até a linha.'],['M248 140 L165 330','Outra inclinada, mais comprida, descendo abaixo da linha.']]],
+['z',[['M152 140 H248 L152 240 H248','Deitada, desce inclinada e deita de novo.']]]];
+/* letra cursiva minúscula: um traço só, de mãos dadas */
+const RUN='Siga a bolinha verde e vá até o fim sem tirar o lápis do papel.';
+const CUR=[
+['a',[['M232 158 C215 135 160 138 160 192 C160 240 225 238 240 148 C236 190 236 238 268 236',RUN]]],
+['b',[['M120 238 C150 230 185 120 185 72 C185 30 150 35 155 90 L160 238 C175 175 240 160 240 200 C240 240 190 245 178 225 C200 222 232 215 272 205',RUN]]],
+['c',[['M240 160 C228 136 164 136 164 190 C164 242 226 242 266 225',RUN]]],
+['d',[['M232 158 C215 135 160 138 160 192 C160 240 225 238 240 40 C236 120 236 238 268 236',RUN]]],
+['e',[['M120 232 C170 218 240 192 236 162 C230 130 170 140 168 190 C166 240 225 242 266 225',RUN]]],
+['f',[['M120 238 C160 220 200 112 200 72 C200 30 165 35 170 82 L170 318 C170 345 140 340 150 300 C170 262 230 245 270 230',RUN]]],
+['g',[['M232 158 C215 135 160 138 160 192 C160 240 225 238 240 145 L240 300 C240 345 175 345 175 315 C180 280 240 250 275 235',RUN]]],
+['h',[['M120 238 C150 230 185 120 185 72 C185 30 150 35 155 90 L158 238 C165 170 240 140 240 190 L242 236 C250 240 262 236 272 228',RUN]]],
+['i',[['M135 238 C160 230 185 180 195 140 C190 180 188 238 215 238 C235 238 250 230 262 222',RUN],['M196 104 v1',PING]]],
+['j',[['M135 238 C160 230 185 180 195 140 L195 300 C195 345 140 345 145 310 C155 275 220 250 262 230',RUN],['M196 104 v1',PING]]],
+['k',[['M120 238 C150 230 185 120 185 72 C185 30 150 35 155 90 L158 238 C165 175 240 150 238 180 C236 205 190 205 180 200 C215 205 230 238 270 232',RUN]]],
+['l',[['M140 238 C175 225 215 130 215 75 C215 35 180 35 182 85 C185 150 185 238 220 238 C240 238 255 230 265 222',RUN]]],
+['m',[['M120 238 C140 220 150 160 152 140 L152 238 C155 170 200 130 200 180 L200 238 C205 170 250 130 250 180 L250 228 C255 240 268 236 280 228',RUN]]],
+['n',[['M135 238 C150 220 162 160 165 140 L165 238 C170 170 235 130 235 180 L237 228 C242 240 256 236 268 228',RUN]]],
+['o',[['M120 232 C150 226 165 200 168 182 C172 140 230 135 230 185 C230 240 168 242 170 186 C190 150 240 148 272 152',RUN]]],
+['p',[['M135 238 C155 220 165 170 170 140 L170 330 L170 186 C185 140 245 145 245 192 C245 240 185 245 172 222 C200 226 240 226 272 218',RUN]]],
+['q',[['M232 158 C215 135 160 138 160 192 C160 240 225 238 240 145 L240 330 C240 300 255 250 275 235',RUN]]],
+['r',[['M130 238 C155 225 165 180 170 145 C185 152 200 152 212 140 C206 170 200 200 205 236 C215 240 250 232 268 222',RUN]]],
+['s',[['M125 238 C160 225 185 180 190 140 C215 175 240 200 230 225 C220 246 180 245 172 228 C195 232 240 232 268 222',RUN]]],
+['t',[['M140 238 C170 225 195 150 200 70 C198 130 195 200 198 225 C202 246 240 240 268 225',RUN],['M165 140 H235','Agora o tracinho cortando.']]],
+['u',[['M130 238 C150 225 160 180 165 140 C162 200 160 238 195 238 C230 238 235 190 238 140 C236 190 232 238 260 236 C268 236 275 232 280 228',RUN]]],
+['v',[['M130 238 C150 225 160 170 162 145 C170 175 190 240 205 238 C225 236 240 170 245 145 C238 152 238 162 270 158',RUN]]],
+['w',[['M120 238 C135 225 145 170 145 145 C145 200 150 238 175 238 C195 238 200 190 200 145 C200 200 205 238 230 238 C250 238 255 190 258 145 C250 152 255 162 282 156',RUN]]],
+['x',[['M125 238 C150 230 160 170 165 145 C185 150 215 210 245 238',RUN],['M245 145 L165 238','Agora o tracinho cruzando.']]],
+['y',[['M130 238 C150 225 160 180 165 140 C162 200 160 238 195 238 C230 238 235 190 238 140 L238 300 C238 345 175 345 175 315 C180 280 240 250 275 235',RUN]]],
+['z',[['M130 162 C160 140 200 135 235 145 L160 238 C200 226 236 240 238 270 C240 320 190 340 180 310 C180 280 240 250 275 235',RUN]]]];
+const LET=Object.fromEntries([...ABC.map(a=>[a[0],a[3]]),...NUM.map(a=>[a[0],a[2]]),...LOW.map(a=>[a[0],a[1]]),...CUR.map(a=>['c-'+a[0],a[1]])]);
 const startDot=(d,r=11)=>{const m=d.match(/^M\s*([\d.]+)[ ,]+([\d.]+)/);return m?C(m[1],m[2],r,'class="start" fill="#22a84a" stroke="#fff" stroke-width="3"'):''};
 const DOT=(d,w=11)=>P(d,`stroke-dasharray="0.1 ${w*1.6}" stroke-width="${w}" opacity=".55"`);
 const guideOf=strokes=>strokes.map(t=>DOT(t[0])).join('');
@@ -328,7 +388,10 @@ const MODS=[
  {t:'Pintar e sombrear',s:'claro, escuro e sombra'},
  {t:'Detalhes',s:'o capricho final'},
  {t:'Abecedário',s:'as letras, uma por uma, e o seu nome'},
- {t:'Números',s:'de 0 a 9, contando estrelinhas'}];
+ {t:'Números',s:'de 0 a 9, contando estrelinhas'},
+ {t:'Letras minúsculas',s:'as letras pequenas, entre as linhas do caderno'},
+ {t:'Letra cursiva',s:'a letra de mão, com as letras de mãos dadas'}];
+const MRANK=[0,1,2,3,4,5,6,7,10,8,9];
 
 const L=[
 {m:0,t:'Como segurar o lápis',get tip(){return S.hand==='e'?'Para canhotos: incline a folha para a direita e segure o lápis um pouco mais longe da ponta, assim a mão não tampa o desenho. Lápis grosso ou triangular ajuda bastante.':'Lápis grosso ou triangular ajuda bastante. Um truque usado por terapeutas ocupacionais: giz de cera quebrado em pedacinhos faz a criança pegar em pinça naturalmente.'},get st(){return holdSteps()}},
@@ -544,9 +607,15 @@ const L=[
 {m:7,t:'Meu nome',abc:1,code:'nome',get guideSvg(){return nameSteps.guide||''},tip:'Coloque o nome da criança nos Ajustes (na tela de início). A aula usa as letras do nome, uma de cada vez.',get st(){return nameSteps()}},
 ...NUM.map(a=>({m:8,t:'Número '+a[0],abc:1,code:a[0],guideSvg:guideOf(a[2]),tip:'Depois de fazer o número, conte as estrelinhas junto com ela, apontando uma por uma.',st:[
  ...a[2].map((s,k)=>[(k===0?`Vamos fazer o número ${a[1]}! `:'')+s[1],(k===0?PAUTA:'')+P(s[0],'stroke-width="9"')+startDot(s[0])]),
- [a[0]==='0'?'Esse é o zero! Zero é nadinha, nenhuma estrela.':`Esse é o ${a[1]}! Vamos contar: ${['um','dois','três','quatro','cinco','seis','sete','oito','nove'].slice(0,+a[0]).join(', ')}.`,a[0]==='0'?`<text x="200" y="350" style="font-size:30px">nadinha!</text>`:countStars(+a[0])]]}))
+ [a[0]==='0'?'Esse é o zero! Zero é nadinha, nenhuma estrela.':`Esse é o ${a[1]}! Vamos contar: ${['um','dois','três','quatro','cinco','seis','sete','oito','nove'].slice(0,+a[0]).join(', ')}.`,a[0]==='0'?`<text x="200" y="350" style="font-size:30px">nadinha!</text>`:countStars(+a[0])]]})),
+...LOW.map((a,i)=>({m:9,t:'Letra '+a[0],abc:1,code:a[0],guideSvg:guideOf(a[1]),tip:'Minúsculas moram entre as linhas do caderno: umas são baixinhas, umas sobem até a linha de cima (b, d, f, h, k, l, t) e outras descem abaixo da linha (g, j, p, q, y).',st:[
+ ...a[1].map((s,k)=>[(k===0?`Vamos fazer o ${a[0]} minúsculo! `:'')+s[1],(k===0?PAUTA2:'')+P(s[0],'stroke-width="9"')+startDot(s[0])]),
+ [`Esse é o ${a[0]} minúsculo, o irmão pequeno do ${ABC[i][0]}! ${ABC[i][0]} de ${ABC[i][1]}.`,`<text x="200" y="388" style="font-size:30px">${ABC[i][2]} ${ABC[i][0]}${a[0]} de ${ABC[i][1]}</text>`]]})),
+...CUR.map((a,i)=>({m:10,t:'Cursiva '+a[0],abc:1,code:'c-'+a[0],guideSvg:guideOf(a[1]),tip:'A letra cursiva costuma vir depois da letra de forma, lá pelos 6 ou 7 anos. Aqui ela pode experimentar sem pressa: o importante é seguir a bolinha verde e não tirar o lápis do papel.',st:[
+ ...a[1].map((s,k)=>[(k===0?`Vamos fazer o ${a[0]} de letra cursiva! `:'')+s[1],(k===0?PAUTA2:'')+P(s[0],'stroke-width="9"')+startDot(s[0])]),
+ [`Esse é o ${a[0]} cursivo! Na letra cursiva, as letras andam de mãos dadas. ${ABC[i][0]} de ${ABC[i][1]}.`,`<text x="200" y="388" style="font-size:30px">${ABC[i][2]} ${ABC[i][1]}</text>`]]}))
 ];
-const ORDER=[...L.keys()].sort((a,b)=>L[a].m-L[b].m||a-b);
+const ORDER=[...L.keys()].sort((a,b)=>MRANK[L[a].m]-MRANK[L[b].m]||a-b);
 const num=i=>ORDER.indexOf(i)+1;
 
 /* estado */
@@ -584,7 +653,7 @@ function home(){
  const n=nextIdx();
  $('hi').textContent=nm()?`Vamos desenhar, ${nm()}!`:'Vamos desenhar!';
  $('startBtn').innerHTML=`<span style="width:26px;display:flex">${PLAY}</span>`+(Object.keys(S.stars).length?`Continuar: ${L[n].t}`:'Começar');
- $('mods').innerHTML=MODS.map((m,mi)=>`<section class="mod" id="mod-${mi}"><h2>${m.t}<small>${m.s}</small></h2><div class="grid">${L.map((l,i)=>l.m!==mi?'':`<button class="card${i===n?' next':''}" data-i="${i}"><div class="paper">${full(l)}</div><span class="pl">${PLAY}</span>${i===n?'<span class="tag">Próxima</span>':''}${starSvg(S.stars[i])}<b>Aula ${num(i)}</b>${l.t}</button>`).join('')}</div></section>`).join('');
+ $('mods').innerHTML=MODS.map((m,mi)=>[m,mi]).sort((a,b)=>MRANK[a[1]]-MRANK[b[1]]).map(([m,mi])=>`<section class="mod" id="mod-${mi}"><h2>${m.t}<small>${m.s}</small></h2><div class="grid">${L.map((l,i)=>l.m!==mi?'':`<button class="card${i===n?' next':''}" data-i="${i}"><div class="paper">${full(l)}</div><span class="pl">${PLAY}</span>${i===n?'<span class="tag">Próxima</span>':''}${starSvg(S.stars[i])}<b>Aula ${num(i)}</b>${l.t}</button>`).join('')}</div></section>`).join('');
 }
 
 /* aula */
@@ -661,20 +730,21 @@ $('saveBtn').onclick=()=>{try{const c=document.createElement('canvas');c.width=i
 function sheet(code){
  $('home').hidden=true;$('lesson').hidden=true;$('sheet').hidden=false;window.scrollTo(0,0);try{speechSynthesis.cancel()}catch(e){}
  const isName=code==='nome',chars=isName?[...nm().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()].filter(c=>LET[c]):[code];
- const title=isName?(nm()?'Meu nome: '+nm():'Meu nome'):(/\d/.test(code)?'Número '+code:'Letra '+code);
+ const low=/^[a-z]$|^c-/.test(code),title=isName?(nm()?'Meu nome: '+nm():'Meu nome'):(/\d/.test(code)?'Número '+code:code.startsWith('c-')?'Letra cursiva '+code.slice(2):(low?'Letra minúscula ':'Letra ')+code);
+ const MT=low?{t:40,h:290,ln:[[40,1],[140,0],[240,1],[330,0]]}:{t:50,h:220,ln:[[50,1],[270,1]]};
  let o=`<svg viewBox="0 0 800 1130" fill="none" stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round"><text x="40" y="62"></text><text x="420" y="62">Nome: ______________</text>`;
  const rows=6,top0=100,rh=170;
  if(chars.length){
-  const n=isName?chars.length:4,sc=isName?Math.min(.6,720/(chars.length*170)):.6,cw=isName?170*sc:190;
+  const sc=isName?Math.min(.6,720/(chars.length*170)):(low?.5:.6),cw=isName?170*sc:190;
   for(let r=0;r<rows;r++){
-   const top=top0+r*rh,y0=top+15,y1=top+15+220*sc;
-   o+=`<path d="M30 ${y0} H770 M30 ${y1} H770" stroke="#b8b8b8" stroke-width="2" stroke-dasharray="6 8"/>`;
+   const top=top0+r*rh,y0=top+12;
+   for(const[ly,strong]of MT.ln){const yy=(y0+(ly-MT.t)*sc).toFixed(1);o+=`<path d="M30 ${yy} H770" stroke="${strong?'#b0b0b0':'#d6d6d6'}" stroke-width="2" stroke-dasharray="${strong?'6 8':'3 8'}"/>`}
    const reps=isName?1:4;
    for(let k=0;k<reps;k++){
     const list=isName?chars:[chars[0]];
     list.forEach((c,i)=>{
      const cx=isName?400+(i-(list.length-1)/2)*cw:110+k*cw,model=r===0&&(isName||k===0);
-     o+=`<g transform="translate(${(cx-200*sc).toFixed(1)} ${(y0-50*sc).toFixed(1)}) scale(${sc})">`+
+     o+=`<g transform="translate(${(cx-200*sc).toFixed(1)} ${(y0-MT.t*sc).toFixed(1)}) scale(${sc})">`+
       (model?LET[c].map(t=>P(t[0],'stroke-width="10"')).join('')+LET[c].map(t=>startDot(t[0],13).replace('class="start" ','')).join(''):LET[c].map(t=>P(t[0],'stroke-dasharray="0.1 16" stroke-width="10" stroke="#8c8c8c"')).join('')+startDot(LET[c][0][0],10).replace('class="start" ',''))+`</g>`;
     });
    }
@@ -687,7 +757,7 @@ $('sheetHome').onclick=()=>history.length>1?history.back():(location.hash='inici
 $('sheetPrint').onclick=()=>{try{window.print()}catch(e){}};
 $('printBtn').onclick=()=>{location.hash='folha-'+L[cur.i].code};
 
-function route(){const m=location.hash.match(/^#licao-(\d+)$/),f=location.hash.match(/^#folha-([A-Z0-9]|nome)$/);if(m&&L[m[1]-1])open(m[1]-1);else if(f)sheet(f[1]);else home()}
+function route(){const m=location.hash.match(/^#licao-(\d+)$/),f=location.hash.match(/^#folha-([A-Za-z0-9]|c-[a-z]|nome)$/);if(m&&L[m[1]-1])open(m[1]-1);else if(f)sheet(f[1]);else home()}
 addEventListener('hashchange',route);
 $('heroArt').innerHTML=full(L[18]);
 route();
