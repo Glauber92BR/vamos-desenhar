@@ -45,7 +45,7 @@ svg text{fill:currentColor;stroke:none;font:700 19px "Baloo 2",sans-serif;text-a
     <div>
       <h1 id="hi">Vamos desenhar!</h1>
       <p>Aulas curtinhas, um traço de cada vez. O app mostra e fala, e ela desenha no papel.</p>
-      <div class="heroBtns"><button class="go" id="startBtn">Começar</button><button id="abcBtn" class="abc">ABC</button><button class="ghost" id="cfgBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Ajustes</button></div>
+      <div class="heroBtns"><button class="go" id="startBtn">Começar</button><button id="abcBtn" class="abc">ABC</button><button id="numBtn" class="abc" style="background:var(--blue)">123</button><button class="ghost" id="cfgBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Ajustes</button></div>
       <div class="kit"><span>Folha branca</span><span>Lápis grosso</span><span>Borracha</span><span>Lápis de cor</span></div>
     </div>
     <div class="paper" id="heroArt"></div>
@@ -85,6 +85,8 @@ svg text{fill:currentColor;stroke:none;font:700 19px "Baloo 2",sans-serif;text-a
     <label>Voz<select id="cfgVoice"></select><small>As vozes vêm do próprio tablet. No Android, as do Google soam mais naturais. Para baixar vozes melhores: Configurações › Acessibilidade › Texto para fala › Mecanismo do Google › Instalar dados de voz › Português (Brasil).</small></label>
     <label>Velocidade da fala<input id="cfgRate" type="range" min="0.7" max="1.2" step="0.05"></label>
     <label style="flex-direction:row;align-items:center;gap:10px"><input id="cfgOn" type="checkbox" style="width:28px;min-height:28px"> Voz ligada</label>
+    <label>Mão que desenha<select id="cfgHand"><option value="d">Direita</option><option value="e">Esquerda (canhoto)</option></select><small>Para canhotos, a aula de segurar o lápis fica espelhada e ganha dicas próprias. Desenhando na tela, a folha fica do lado da mão.</small></label>
+    <label style="flex-direction:row;align-items:center;gap:10px"><input id="cfgTela" type="checkbox" style="width:28px;min-height:28px"> Desenhar direto na tela (caneta ou dedo)</label>
     <div class="row"><button class="ghost" id="cfgTest" style="background:#fff;color:#1d2340">Testar voz</button><button class="go" id="cfgOk">Pronto</button></div>
   </div>
 </div>
@@ -132,25 +134,56 @@ svg text{fill:currentColor;stroke:none;font:700 19px "Baloo 2",sans-serif;text-a
 .playov svg{width:45%;height:45%;margin-left:10%}
 @keyframes pulse{50%{transform:scale(1.07)}}
 .stage .paper{position:relative}
+.b-pen{background:#14a3a3}.b-pen[aria-pressed=true]{background:#ff5a36;outline:4px solid #fff}.b-print{background:#5a3fc0}
+#ink{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);touch-action:none;display:none;cursor:crosshair}
+.tela #ink{display:block}.tela #art .done{opacity:.4}
+.tela.dest .stage .paper{order:2}
+.inkbar{display:none;gap:10px;flex-wrap:wrap;align-items:center}
+.tela .inkbar{display:flex}
+.inkbar button{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.inkbar button.on{outline:4px solid #1d2340;outline-offset:2px}
+.inkbar .clr{width:auto;border-radius:16px;padding:0 14px;background:#fff;color:#1d2340;font-size:17px;gap:6px}
+svg .guide{color:#8c8c8c}svg .done .start{display:none}
 .tip{background:var(--card);border-radius:18px;padding:4px 16px;font-size:16px}
 .tip summary{font-weight:700;cursor:pointer;min-height:44px;padding-top:8px}
 .donebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .donebox svg{width:120px}
 @media (orientation:portrait),(max-width:760px){.stage{grid-template-columns:1fr;align-items:start}.stage .paper{max-width:min(100%,62vh)}}
 </style>
+<style>
+#sheet{max-width:900px;margin:0 auto;padding:14px 16px 40px}
+#sheet .bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#sheet .bar p{margin:0;font-size:15px;flex:1;min-width:200px}
+#sheet .pg{background:#fff;border-radius:10px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+#sheet svg{display:block;width:100%;height:auto}
+#sheet svg text{fill:#1d2340;stroke:none;font:700 26px "Baloo 2",sans-serif;text-anchor:start}
+@media print{@page{size:A4;margin:8mm}body{background:#fff}body>*{display:none!important}#sheet{display:block!important;padding:0;max-width:none}#sheet .bar{display:none}#sheet .pg{box-shadow:none}}
+</style>
+<main id="sheet" hidden>
+  <div class="bar">
+    <div class="ib"><button class="b-home" id="sheetHome" aria-label="Início"><svg viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11L12 3l9 8h-3v9h-4.5v-6h-3v6H6v-9z"/></svg></button>Início</div>
+    <div class="ib big"><button class="b-print" id="sheetPrint" aria-label="Imprimir"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2" fill="#fff" stroke="none"/><path d="M7 14h10v7H7z" fill="#5a3fc0"/></svg></button>Imprimir</div>
+    <p>Folha A4 para cobrir o pontilhado. A bolinha verde mostra onde começa cada traço. Para imprimir, use o site do GitHub ou o menu ⋮ › Compartilhar › Imprimir do Chrome.</p>
+  </div>
+  <div class="pg" id="sheetPg"></div>
+</main>
+
 <main id="lesson" hidden>
   <div class="top">
     <div class="ib"><button class="b-home" id="backBtn" aria-label="Início"><svg viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11L12 3l9 8h-3v9h-4.5v-6h-3v6H6v-9z"/></svg></button>Início</div>
     <h2 id="lTitle"></h2>
+    <div class="ib" id="printWrap"><button class="b-print" id="printBtn" aria-label="Folha pontilhada para imprimir"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2" fill="#fff" stroke="none"/><path d="M7 14h10v7H7z" fill="#5a3fc0"/><path d="M9 17h6M9 19h4" stroke="#fff" stroke-dasharray="1.2 1.6"/></svg></button>Folha</div>
+    <div class="ib"><button class="b-pen" id="penBtn" aria-label="Desenhar na tela" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#fff" fill-opacity=".25"/><path d="M14 6l4 4"/></svg></button><span id="penLbl">Tela</span></div>
     
   </div>
   <div class="stage">
-    <div class="paper"><svg id="art" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></svg>
+    <div class="paper"><svg id="art" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></svg><canvas id="ink"></canvas>
       <div class="playov" id="playov"><button id="playBtn" aria-label="Começar"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3.5v17a1 1 0 001.5.9l14-8.5a1 1 0 000-1.8l-14-8.5A1 1 0 006 3.5z"/></svg></button></div></div>
     <div class="side" id="side">
       <div class="dots" id="dots"></div>
       <div class="stepno" id="stepNo"></div>
       <p class="say" id="say"></p>
+      <div class="inkbar" id="inkbar"></div>
       <div class="ctl">
         <div class="ib"><button class="b-back" id="prevBtn" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7M7 12h13"/></svg></button>Voltar</div>
         <div class="ib"><button class="b-snd" id="againBtn" aria-label="Ouvir de novo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l6 5V4L7 9z" fill="#fff"/><path d="M16.5 8.5a5 5 0 010 7M19.5 5.5a9 9 0 010 13"/></svg></button>Ouvir</div>
@@ -163,7 +196,7 @@ svg text{fill:currentColor;stroke:none;font:700 19px "Baloo 2",sans-serif;text-a
       <svg viewBox="0 0 100 100"><path d="M50 6l13 27 29 4-21 20 5 29-26-14-26 14 5-29L8 37l29-4z" fill="#ffcf3a" stroke="#ff5a36" stroke-width="5" stroke-linejoin="round"/></svg>
       <p class="say" id="doneSay"></p>
       <div class="ctl" style="justify-content:center">
-        <div class="ib"><button class="b-re" id="replayBtn" aria-label="Fazer de novo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8 8.5 8.5 0 00-6 2.5L4 8.5"/><path d="M4 3.5v5h5"/></svg></button>De novo</div>
+        <div class="ib"><button class="b-snd" id="saveBtn" aria-label="Guardar meu desenho" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div><div class="ib"><button class="b-re" id="replayBtn" aria-label="Fazer de novo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8 8.5 8.5 0 00-6 2.5L4 8.5"/><path d="M4 3.5v5h5"/></svg></button>De novo</div>
         <div class="ib big"><button class="b-go" id="starBtn" aria-label="Ganhar estrela e voltar ao início"><svg viewBox="0 0 100 100" style="width:58%;height:58%"><path d="M50 6l13 27 29 4-21 20 5 29-26-14-26 14 5-29L8 37l29-4z" fill="#ffcf3a" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg></button>Pegar estrela</div>
       </div>
     </div>
@@ -249,15 +282,43 @@ const ABC=[
 ['X','xícara','☕',[['M135 50 L265 270','Uma inclinada, descendo para a direita.'],['M265 50 L135 270','Outra inclinada, cruzando a primeira.']]],
 ['Y','yoga','🧘',[['M135 50 L200 160','Uma inclinada até o meio.'],['M265 50 L200 160','Outra inclinada até o meio.'],['M200 160 V270','Uma linha em pé, do meio até embaixo.']]],
 ['Z','zebra','🦓',[['M135 50 H265',TOP],['M265 50 L135 270','Uma inclinada, descendo para a esquerda.'],['M135 270 H265',BOT]]]];
-const LET=Object.fromEntries(ABC.map(a=>[a[0],a[3]]));
+const NUM=[
+['0','zero',[['M200 50 A70 110 0 1 0 200 270 A70 110 0 1 0 200 50','Uma bola comprida: comece em cima e gire para a esquerda até fechar.']]],
+['1','um',[['M158 98 L205 50','Um tracinho inclinado subindo.'],['M205 50 V270',DN]]],
+['2','dois',[['M140 100 C140 38 262 38 260 105 C258 160 165 205 135 270 H265','Uma curva como o pescoço de um cisne, desce inclinada e deita embaixo.']]],
+['3','três',[['M140 82 C170 35 262 45 255 105 C250 148 205 158 185 158 C262 160 272 215 257 245 C237 290 150 285 135 240','Duas barriguinhas, uma em cima da outra.']]],
+['4','quatro',[['M212 50 L130 200 H272','Desce inclinada e deita para a direita.'],['M232 112 V270','Uma linha em pé, cruzando.']]],
+['5','cinco',[['M152 50 L144 150','Uma linha em pé, curtinha.'],['M144 150 C190 120 262 140 260 205 C258 280 160 290 135 245','Uma barriga grande embaixo.'],['M152 50 H255','O chapéu: uma linha deitada em cima.']]],
+['6','seis',[['M245 72 C210 40 140 52 135 170 C130 262 172 275 200 275 C245 275 265 242 262 210 C260 165 220 150 195 150 C165 150 140 170 136 195','Desce fazendo uma curva e enrola numa bolinha embaixo.']]],
+['7','sete',[['M135 50 H265 L180 270','Deitada em cima e desce inclinada.']]],
+['8','oito',[['M245 88 C245 40 155 40 155 88 C155 132 245 140 245 210 C245 285 155 285 155 210 C155 140 245 132 245 88','Um S que volta e fecha, como um boneco de neve.']]],
+['9','nove',[['M255 105 C255 62 222 50 200 50 C160 50 140 76 140 105 C140 140 170 160 200 160 C230 160 255 140 255 105 V270','Uma bolinha em cima e uma linha descendo.']]]];
+const LET=Object.fromEntries([...ABC.map(a=>[a[0],a[3]]),...NUM.map(a=>[a[0],a[2]])]);
+const startDot=(d,r=11)=>{const m=d.match(/^M\s*([\d.]+)[ ,]+([\d.]+)/);return m?C(m[1],m[2],r,'class="start" fill="#22a84a" stroke="#fff" stroke-width="3"'):''};
+const DOT=(d,w=11)=>P(d,`stroke-dasharray="0.1 ${w*1.6}" stroke-width="${w}" opacity=".55"`);
+const guideOf=strokes=>strokes.map(t=>DOT(t[0])).join('');
+const countStars=n=>{let o='';const row=Math.min(n,5);for(let i=0;i<n;i++){const r=i<5?0:1,inRow=r?n-5:row,x=200+(i-r*5-(inRow-1)/2)*44,y=318+r*44;o+=star5(x,y,17,F+' stroke="none"')}return o};
 function nameSteps(){
  const nm=(S.name||'').trim(),ls=[...nm.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase()].filter(c=>LET[c]);
+ nameSteps.guide='';
  if(!ls.length)return[['Peça para o papai ou a mamãe colocar o seu nome nos Ajustes, lá na tela de início.',T(200,210,'?')]];
  const n=ls.length,s=Math.min(1,380/(n*170)),w=170*s,x0=200-n*w/2;
- const g=(c,i)=>`<g transform="translate(${(x0+(i+.5)*w-200*s).toFixed(1)} ${(200-160*s).toFixed(1)}) scale(${s.toFixed(3)})">${LET[c].map(t=>P(t[0],'stroke-width="9"')).join('')}</g>`;
+ const tr=i=>`translate(${(x0+(i+.5)*w-200*s).toFixed(1)} ${(200-160*s).toFixed(1)}) scale(${s.toFixed(3)})`;
+ const g=(c,i)=>`<g transform="${tr(i)}">${LET[c].map(t=>P(t[0],'stroke-width="9"')).join('')}${startDot(LET[c][0][0],14)}</g>`;
+ nameSteps.guide=ls.map((c,i)=>`<g transform="${tr(i)}">${guideOf(LET[c])}</g>`).join('');
  return[...ls.map((c,i)=>[(i?'':'Vamos escrever o seu nome! ')+`Agora a letra ${c}.`,g(c,i)]),[`Esse é o seu nome, ${nm}! Que lindo!`,sp(60,80,12)+sp(340,320,12)+sp(340,80,9)]];
 }
 
+function holdSteps(){
+ const e=S.hand==='e',mx=x=>e?400-x:x,M=x=>e?`<g transform="translate(400 0) scale(-1 1)">${x}</g>`:x;
+ const st=[
+ ['Olha o lápis! Atrás fica a borracha e na frente fica a ponta.',M(pencil)+T(mx(65),170,'borracha')+T(mx(325),245,'ponta')],
+ [`Pegue o lápis com o polegar e o indicador da mão ${e?'esquerda':'direita'}, como o biquinho de um passarinho.`,M(C(262,163,22)+C(262,237,22))+T(mx(262),128,'polegar')+T(mx(290),290,'indicador')],
+ ['Agora o lápis descansa no dedo do meio, que fica embaixo, de apoio.',M(C(214,248,18))+T(mx(160),300,'dedo do meio')],
+ ['Mão molinha! Não aperte forte, senão a mão cansa rapidinho.',M(P(wave(180,330,60,10,30)))+T(mx(255),100,'mão molinha')]];
+ if(e)st.push(['Dica de canhoto: incline a folha um pouquinho para a direita e segure o lápis um pouco mais longe da ponta. Assim você enxerga o que desenha!',`<rect x="305" y="282" width="62" height="80" rx="5" transform="rotate(25 336 322)"/>`]);
+ return st;
+}
 const MODS=[
  {t:'Prepare a mão',s:'como segurar e quanta força usar'},
  {t:'Linhas e formas',s:'o alfabeto do desenho'},
@@ -266,14 +327,11 @@ const MODS=[
  {t:'Coisas fofas',s:'coração, estrela, bolo, sorvete e castelo'},
  {t:'Pintar e sombrear',s:'claro, escuro e sombra'},
  {t:'Detalhes',s:'o capricho final'},
- {t:'Abecedário',s:'as letras, uma por uma, e o seu nome'}];
+ {t:'Abecedário',s:'as letras, uma por uma, e o seu nome'},
+ {t:'Números',s:'de 0 a 9, contando estrelinhas'}];
 
 const L=[
-{m:0,t:'Como segurar o lápis',tip:'Lápis grosso ou triangular ajuda bastante. Um truque usado por terapeutas ocupacionais: giz de cera quebrado em pedacinhos faz a criança pegar em pinça naturalmente.',st:[
- ['Olha o lápis! Atrás fica a borracha e na frente fica a ponta.',pencil+T(65,170,'borracha')+T(325,245,'ponta')],
- ['Pegue o lápis com o polegar e o indicador, como o biquinho de um passarinho.',C(262,163,22)+C(262,237,22)+T(262,128,'polegar')+T(290,290,'indicador')],
- ['Agora o lápis descansa no dedo do meio, que fica embaixo, de apoio.',C(214,248,18)+T(160,300,'dedo do meio')],
- ['Mão molinha! Não aperte forte, senão a mão cansa rapidinho.',P(wave(180,330,60,10,30))+T(255,100,'mão molinha')]]},
+{m:0,t:'Como segurar o lápis',get tip(){return S.hand==='e'?'Para canhotos: incline a folha para a direita e segure o lápis um pouco mais longe da ponta, assim a mão não tampa o desenho. Lápis grosso ou triangular ajuda bastante.':'Lápis grosso ou triangular ajuda bastante. Um truque usado por terapeutas ocupacionais: giz de cera quebrado em pedacinhos faz a criança pegar em pinça naturalmente.'},get st(){return holdSteps()}},
 {m:0,t:'A força do lápis',tip:'Peça para ela fazer os três tipos de linha numa folha e comparar. Se ela apertar forte demais no meio de um desenho, lembre: "força de pena!"',st:[
  ['Tem três jeitos de apertar o lápis. O primeiro é força de pena: bem levinho, a linha fica clarinha.',P(zig(110,350,90,18,24),'stroke-width="2" opacity=".35"')+T(55,96,'pena')],
  ['O segundo é força de gato: um pouquinho mais forte.',P(zig(110,350,200,18,24),'stroke-width="3.5" opacity=".65"')+T(55,206,'gato')],
@@ -480,10 +538,13 @@ const L=[
  ['Três velinhas em cima.',R(150,110,14,50)+R(193,110,14,50)+R(236,110,14,50)],
  ['O foguinho das velas.',P('M157 102 q-9 -12 0 -26 q9 14 0 26Z M200 102 q-9 -12 0 -26 q9 14 0 26Z M243 102 q-9 -12 0 -26 q9 14 0 26Z')],
  ['O prato e confeitos coloridos. Parabéns!',P('M60 345 H340')+C(130,300,5,F)+C(170,310,5,F)+C(215,298,5,F)+C(260,312,5,F)+C(160,195,5,F)+C(240,200,5,F)]]},
-...ABC.map(a=>({m:7,t:'Letra '+a[0],abc:1,tip:'Na escola, a letra de forma maiúscula (bastão) costuma vir primeiro. Siga a ordem dos traços: ajuda muito na hora de aprender a escrever.',st:[
- ...a[3].map((s,k)=>[(k===0?`Vamos fazer a letra ${a[0]}! `:'')+s[1],(k===0?PAUTA:'')+P(s[0],'stroke-width="9"')]),
+...ABC.map(a=>({m:7,t:'Letra '+a[0],abc:1,code:a[0],guideSvg:guideOf(a[3]),tip:'Na escola, a letra de forma maiúscula (bastão) costuma vir primeiro. Siga a ordem dos traços: ajuda muito na hora de aprender a escrever.',st:[
+ ...a[3].map((s,k)=>[(k===0?`Vamos fazer a letra ${a[0]}! `:'')+s[1],(k===0?PAUTA:'')+P(s[0],'stroke-width="9"')+startDot(s[0])]),
  [`Esse é o ${a[0]}! ${a[0]} de ${a[1]}.`,`<text x="200" y="338" style="font-size:54px">${a[2]}</text><text x="200" y="388" style="font-size:30px">${a[0]} de ${a[1]}</text>`]]})),
-{m:7,t:'Meu nome',abc:1,tip:'Coloque o nome da criança nos Ajustes (na tela de início). A aula usa as letras do nome, uma de cada vez.',get st(){return nameSteps()}}
+{m:7,t:'Meu nome',abc:1,code:'nome',get guideSvg(){return nameSteps.guide||''},tip:'Coloque o nome da criança nos Ajustes (na tela de início). A aula usa as letras do nome, uma de cada vez.',get st(){return nameSteps()}},
+...NUM.map(a=>({m:8,t:'Número '+a[0],abc:1,code:a[0],guideSvg:guideOf(a[2]),tip:'Depois de fazer o número, conte as estrelinhas junto com ela, apontando uma por uma.',st:[
+ ...a[2].map((s,k)=>[(k===0?`Vamos fazer o número ${a[1]}! `:'')+s[1],(k===0?PAUTA:'')+P(s[0],'stroke-width="9"')+startDot(s[0])]),
+ [a[0]==='0'?'Esse é o zero! Zero é nadinha, nenhuma estrela.':`Esse é o ${a[1]}! Vamos contar: ${['um','dois','três','quatro','cinco','seis','sete','oito','nove'].slice(0,+a[0]).join(', ')}.`,a[0]==='0'?`<text x="200" y="350" style="font-size:30px">nadinha!</text>`:countStars(+a[0])]]}))
 ];
 const ORDER=[...L.keys()].sort((a,b)=>L[a].m-L[b].m||a-b);
 const num=i=>ORDER.indexOf(i)+1;
@@ -519,19 +580,21 @@ function animate(g){
 
 /* início */
 function home(){
- $('lesson').hidden=true;$('home').hidden=false;try{speechSynthesis.cancel()}catch(e){}
+ $('lesson').hidden=true;$('sheet').hidden=true;$('home').hidden=false;try{speechSynthesis.cancel()}catch(e){}
  const n=nextIdx();
  $('hi').textContent=nm()?`Vamos desenhar, ${nm()}!`:'Vamos desenhar!';
  $('startBtn').innerHTML=`<span style="width:26px;display:flex">${PLAY}</span>`+(Object.keys(S.stars).length?`Continuar: ${L[n].t}`:'Começar');
- $('mods').innerHTML=MODS.map((m,mi)=>`<section class="mod"><h2>${m.t}<small>${m.s}</small></h2><div class="grid">${L.map((l,i)=>l.m!==mi?'':`<button class="card${i===n?' next':''}" data-i="${i}"><div class="paper">${full(l)}</div><span class="pl">${PLAY}</span>${i===n?'<span class="tag">Próxima</span>':''}${starSvg(S.stars[i])}<b>Aula ${num(i)}</b>${l.t}</button>`).join('')}</div></section>`).join('');
+ $('mods').innerHTML=MODS.map((m,mi)=>`<section class="mod" id="mod-${mi}"><h2>${m.t}<small>${m.s}</small></h2><div class="grid">${L.map((l,i)=>l.m!==mi?'':`<button class="card${i===n?' next':''}" data-i="${i}"><div class="paper">${full(l)}</div><span class="pl">${PLAY}</span>${i===n?'<span class="tag">Próxima</span>':''}${starSvg(S.stars[i])}<b>Aula ${num(i)}</b>${l.t}</button>`).join('')}</div></section>`).join('');
 }
 
 /* aula */
 let cur={i:0,s:0};
+function lessonCls(){const l=$('lesson');l.classList.toggle('tela',!!S.tela);l.classList.toggle('dest',S.hand!=='e');$('penBtn').setAttribute('aria-pressed',!!S.tela);$('penLbl').textContent=S.tela?'Na tela':'Tela'}
+const G=()=>L[cur.i].guideSvg?`<g class="guide">${L[cur.i].guideSvg}</g>`:'';
 function open(i){
- cur={i,s:0};$('home').hidden=true;$('lesson').hidden=false;$('lTitle').textContent=`Aula ${num(i)}: ${L[i].t}`;$('tip').textContent=L[i].tip;$('tip').parentElement.open=false;window.scrollTo(0,0);
+ cur={i,s:0};$('home').hidden=true;$('sheet').hidden=true;$('lesson').hidden=false;lessonCls();inkClear();$('printWrap').style.display=L[i].code?'':'none';$('lTitle').textContent=`Aula ${num(i)}: ${L[i].t}`;$('tip').textContent=L[i].tip;$('tip').parentElement.open=false;window.scrollTo(0,0);
  $('side').hidden=false;$('donebox').hidden=true;$('playov').hidden=false;
- $('art').innerHTML=`<g class="done" opacity=".12">${L[i].st.map(x=>x[1]).join('')}</g>`;
+ $('art').innerHTML=G()+`<g class="done" opacity=".12">${L[i].st.map(x=>x[1]).join('')}</g>`;
  const intro=(nm()?`Vamos lá, ${nm()}! `:'')+(L[i].abc?'Pegue o lápis e o papel. ':'Pegue o lápis e o papel. ')+'Toque no botão verde para começar!';$('say').textContent=intro;speak(intro);
  $('stepNo').textContent=`${L[i].st.length} passos`;$('dots').innerHTML='';
  for(const b of['prevBtn','againBtn','restartBtn','nextBtn'])$(b).disabled=true;
@@ -542,7 +605,7 @@ function step(){
  const l=L[cur.i],s=cur.s,n=l.st.length;
  $('side').hidden=false;$('donebox').hidden=true;$('playov').hidden=true;
  for(const b of['againBtn','restartBtn','nextBtn'])$(b).disabled=false;
- $('art').innerHTML=l.st.map((x,k)=>k<=s?`<g class="${k<s?'done':'now'}">${x[1]}</g>`:'').join('');
+ $('art').innerHTML=G()+l.st.map((x,k)=>k<=s?`<g class="${k<s?'done':'now'}">${x[1]}</g>`:'').join('');
  animate($('art').querySelector('.now'));
  $('say').textContent=l.st[s][0];
  $('stepNo').textContent=`Passo ${s+1} de ${n}`;
@@ -553,7 +616,7 @@ function step(){
 }
 function finish(){
  $('art').innerHTML=`<g class="done">${L[cur.i].st.map(x=>x[1]).join('')}</g>`;
- $('side').hidden=true;$('donebox').hidden=false;
+ $('side').hidden=true;$('donebox').hidden=false;$('saveBtn').style.display=S.tela&&inkUsed?'':'none';
  const t=`Muito bem${nm()?', '+nm():''}! Mostre seu desenho para alguém da família.`;$('doneSay').textContent=t;speak(t);
 }
 
@@ -564,19 +627,67 @@ $('nextBtn').onclick=()=>{if(cur.s<L[cur.i].st.length-1){cur.s++;step()}else fin
 $('prevBtn').onclick=()=>{if(cur.s>0){cur.s--;step()}};
 $('againBtn').onclick=step;
 $('playBtn').onclick=()=>{cur.s=0;step()};
-$('restartBtn').onclick=()=>{cur.s=0;step()};
-$('replayBtn').onclick=()=>{cur.s=0;step()};
+$('restartBtn').onclick=()=>{cur.s=0;inkClear();step()};
+$('replayBtn').onclick=()=>{cur.s=0;inkClear();step()};
 $('starBtn').onclick=()=>{S.stars[cur.i]=true;save();speak((nm()||'Você')+' ganhou uma estrela!');location.hash='inicio'};
-$('abcBtn').onclick=()=>{const m=document.querySelectorAll('.mod');m[m.length-1].scrollIntoView({behavior:'smooth'})};
+$('abcBtn').onclick=()=>$('mod-7').scrollIntoView({behavior:'smooth'});
+$('numBtn').onclick=()=>$('mod-8').scrollIntoView({behavior:'smooth'});
 function fillVoices(){const pt=rankV(voices.filter(v=>/^pt/i.test(v.lang))),cur=pickVoice();$('cfgVoice').innerHTML=pt.length?'':'<option>Voz padrão do aparelho</option>';for(const v of pt){const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';if(cur&&v.name===cur.name)o.selected=true;$('cfgVoice').append(o)}}
-$('cfgBtn').onclick=()=>{loadV();$('cfgName').value=S.name||'';$('cfgRate').value=S.rate||.95;$('cfgOn').checked=!!S.voice;fillVoices();$('cfg').hidden=false;$('cfgName').focus()};
-const cfgRead=()=>{S.name=$('cfgName').value.trim().slice(0,20);S.rate=+$('cfgRate').value;S.voice=$('cfgOn').checked;if($('cfgVoice').value&&voices.some(v=>v.name===$('cfgVoice').value))S.voiceName=$('cfgVoice').value;save()};
+$('cfgBtn').onclick=()=>{loadV();$('cfgName').value=S.name||'';$('cfgRate').value=S.rate||.95;$('cfgOn').checked=!!S.voice;$('cfgHand').value=S.hand==='e'?'e':'d';$('cfgTela').checked=!!S.tela;fillVoices();$('cfg').hidden=false;$('cfgName').focus()};
+const cfgRead=()=>{S.name=$('cfgName').value.trim().slice(0,20);S.rate=+$('cfgRate').value;S.voice=$('cfgOn').checked;S.hand=$('cfgHand').value;S.tela=$('cfgTela').checked;if($('cfgVoice').value&&voices.some(v=>v.name===$('cfgVoice').value))S.voiceName=$('cfgVoice').value;save()};
 $('cfgTest').onclick=()=>{cfgRead();const was=S.voice;S.voice=true;speak(`Oi${nm()?', '+nm():''}! Vamos desenhar juntos?`);S.voice=was};
 $('cfgOk').onclick=()=>{cfgRead();$('cfg').hidden=true;home()};
 $('cfg').onclick=e=>{if(e.target.id==='cfg'){cfgRead();$('cfg').hidden=true;home()}};
 document.addEventListener('keydown',e=>{if($('lesson').hidden)return;if(e.key==='ArrowRight')$('nextBtn').click();if(e.key==='ArrowLeft')$('prevBtn').click()});
 
-function route(){const m=location.hash.match(/^#licao-(\d+)$/);if(m&&L[m[1]-1])open(m[1]-1);else home()}
+/* desenhar na tela */
+const ink=$('ink'),ictx=ink.getContext('2d');let penSeen=false,drw=null,inkColor='#2b2b2b',inkUsed=false;
+const COLORS=['#2b2b2b','#ff3b30','#ff9f1c','#ffd21f','#22a84a','#2f6fe4','#9b5de5','#ff6fb5','#8b5a2b'];
+function inkSize(){const r=ink.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w||!h||(ink.width===w&&ink.height===h))return;let old=null;if(ink.width&&ink.height){old=document.createElement('canvas');old.width=ink.width;old.height=ink.height;old.getContext('2d').drawImage(ink,0,0)}ink.width=w;ink.height=h;if(old)ictx.drawImage(old,0,0,w,h)}
+const inkRO=new ResizeObserver(inkSize);inkRO.observe(ink);
+function inkClear(){inkSize();ictx.clearRect(0,0,ink.width,ink.height);inkUsed=false}
+function inkPt(e){const r=ink.getBoundingClientRect(),d=ink.width/r.width;const pr=e.pointerType==='pen'?(e.pressure||.5):.5;return{x:(e.clientX-r.left)*d,y:(e.clientY-r.top)*d,w:Math.max(1.5,r.width*d/400*(e.pointerType==='pen'?3+pr*9:7))}}
+function inkSeg(a,b){ictx.strokeStyle=ictx.fillStyle=inkColor;ictx.lineCap=ictx.lineJoin='round';ictx.lineWidth=b.w;ictx.beginPath();ictx.moveTo(a.x,a.y);ictx.lineTo(b.x,b.y);ictx.stroke()}
+ink.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')penSeen=true;if(penSeen&&e.pointerType==='touch')return;e.preventDefault();inkSize();try{ink.setPointerCapture(e.pointerId)}catch(x){}const p=inkPt(e);drw={id:e.pointerId,p};inkSeg(p,p);inkUsed=true});
+ink.addEventListener('pointermove',e=>{if(!drw||e.pointerId!==drw.id)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs.length?evs:[e]){const p=inkPt(ev);inkSeg(drw.p,p);drw.p=p}});
+const inkEnd=e=>{if(drw&&e.pointerId===drw.id)drw=null};
+ink.addEventListener('pointerup',inkEnd);ink.addEventListener('pointercancel',inkEnd);
+$('inkbar').innerHTML=COLORS.map((c,k)=>`<button data-c="${c}" class="${k?'':'on'}" style="background:${c}" aria-label="Cor"></button>`).join('')+`<button class="clr" id="inkClr" aria-label="Apagar tudo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Apagar</button>`;
+$('inkbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='inkClr'){inkClear();return}inkColor=b.dataset.c;for(const x of $('inkbar').querySelectorAll('[data-c]'))x.classList.toggle('on',x===b)};
+$('penBtn').onclick=()=>{S.tela=!S.tela;save();lessonCls();setTimeout(inkSize,50)};
+$('saveBtn').onclick=()=>{try{const c=document.createElement('canvas');c.width=ink.width;c.height=ink.height;const x=c.getContext('2d');x.fillStyle='#fffdf7';x.fillRect(0,0,c.width,c.height);x.drawImage(ink,0,0);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=`desenho-${(nm()||'arte').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${L[cur.i].t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-')}.png`;document.body.append(a);a.click();a.remove()}catch(e){}};
+
+/* folha pontilhada para imprimir */
+function sheet(code){
+ $('home').hidden=true;$('lesson').hidden=true;$('sheet').hidden=false;window.scrollTo(0,0);try{speechSynthesis.cancel()}catch(e){}
+ const isName=code==='nome',chars=isName?[...nm().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()].filter(c=>LET[c]):[code];
+ const title=isName?(nm()?'Meu nome: '+nm():'Meu nome'):(/\d/.test(code)?'Número '+code:'Letra '+code);
+ let o=`<svg viewBox="0 0 800 1130" fill="none" stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round"><text x="40" y="62"></text><text x="420" y="62">Nome: ______________</text>`;
+ const rows=6,top0=100,rh=170;
+ if(chars.length){
+  const n=isName?chars.length:4,sc=isName?Math.min(.6,720/(chars.length*170)):.6,cw=isName?170*sc:190;
+  for(let r=0;r<rows;r++){
+   const top=top0+r*rh,y0=top+15,y1=top+15+220*sc;
+   o+=`<path d="M30 ${y0} H770 M30 ${y1} H770" stroke="#b8b8b8" stroke-width="2" stroke-dasharray="6 8"/>`;
+   const reps=isName?1:4;
+   for(let k=0;k<reps;k++){
+    const list=isName?chars:[chars[0]];
+    list.forEach((c,i)=>{
+     const cx=isName?400+(i-(list.length-1)/2)*cw:110+k*cw,model=r===0&&(isName||k===0);
+     o+=`<g transform="translate(${(cx-200*sc).toFixed(1)} ${(y0-50*sc).toFixed(1)}) scale(${sc})">`+
+      (model?LET[c].map(t=>P(t[0],'stroke-width="10"')).join('')+LET[c].map(t=>startDot(t[0],13).replace('class="start" ','')).join(''):LET[c].map(t=>P(t[0],'stroke-dasharray="0.1 16" stroke-width="10" stroke="#8c8c8c"')).join('')+startDot(LET[c][0][0],10).replace('class="start" ',''))+`</g>`;
+    });
+   }
+  }
+ }else o+=`<text x="400" y="400" text-anchor="middle">Coloque o nome da criança nos Ajustes.</text>`;
+ $('sheetPg').innerHTML=o+'</svg>';
+ $('sheetPg').querySelector('text').textContent=title;
+}
+$('sheetHome').onclick=()=>history.length>1?history.back():(location.hash='inicio');
+$('sheetPrint').onclick=()=>{try{window.print()}catch(e){}};
+$('printBtn').onclick=()=>{location.hash='folha-'+L[cur.i].code};
+
+function route(){const m=location.hash.match(/^#licao-(\d+)$/),f=location.hash.match(/^#folha-([A-Z0-9]|nome)$/);if(m&&L[m[1]-1])open(m[1]-1);else if(f)sheet(f[1]);else home()}
 addEventListener('hashchange',route);
 $('heroArt').innerHTML=full(L[18]);
 route();
