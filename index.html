@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:light;--bg:light-dark(#ffcf3a,#1d2340);--ink:light-dark(#1d2340,#fff6d6);--card:light-dark(#fff8e0,#283062);--hi:#ff5a36;--blue:#2f6fe4;--paper:#fffdf7;--pen:#3a3a3a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+html.escuro{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.05;margin:0}
@@ -45,7 +46,7 @@ svg text{fill:currentColor;stroke:none;font:700 19px "Baloo 2",sans-serif;text-a
     <div>
       <h1 id="hi">Vamos desenhar!</h1>
       <p>Aulas curtinhas, um traço de cada vez. O app mostra e fala, e ela desenha no papel.</p>
-      <div class="heroBtns"><div class="ib" style="flex-direction:row;gap:0"><button class="b-snd mute" id="muteHome" style="width:52px;height:52px;border-radius:16px" aria-label="Som ligado ou desligado"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l6 5V4L7 9z" fill="#fff"/><path class="w1" d="M16.5 8.5a5 5 0 010 7M19.5 5.5a9 9 0 010 13"/><path class="x1" d="M16 9l6 6M22 9l-6 6"/></svg></button></div><button class="go" id="startBtn">Começar</button><button id="abcBtn" class="abc">ABC</button><button id="numBtn" class="abc" style="background:var(--blue)">123</button><button class="ghost" id="cfgBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Ajustes</button></div>
+      <div class="heroBtns"><button class="ghost" id="themeBtn" aria-label="Modo claro ou escuro" style="width:52px;height:52px;min-height:0;padding:0;border-radius:16px"></button><div class="ib" style="flex-direction:row;gap:0"><button class="b-snd mute" id="muteHome" style="width:52px;height:52px;border-radius:16px" aria-label="Som ligado ou desligado"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l6 5V4L7 9z" fill="#fff"/><path class="w1" d="M16.5 8.5a5 5 0 010 7M19.5 5.5a9 9 0 010 13"/><path class="x1" d="M16 9l6 6M22 9l-6 6"/></svg></button></div><button class="go" id="startBtn">Começar</button><button id="abcBtn" class="abc">ABC</button><button id="numBtn" class="abc" style="background:var(--blue)">123</button><button class="ghost" id="cfgBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Ajustes</button></div>
       <div class="kit"><span>Folha branca</span><span>Lápis grosso</span><span>Borracha</span><span>Lápis de cor</span></div>
     </div>
     <div class="paper" id="heroArt"></div>
@@ -874,6 +875,8 @@ function animate(g){
 }
 
 /* início */
+const SUN='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',MOON='<svg width="26" height="26" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" fill="currentColor"/></svg>';
+function themeUI(){const d=S.theme==='escuro';document.documentElement.classList.toggle('escuro',d);$('themeBtn').innerHTML=d?SUN:MOON;$('themeBtn').setAttribute('aria-label',d?'Mudar para modo claro':'Mudar para modo escuro');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#1d2340':'#ffcf3a'}
 function muteUI(){document.body.classList.toggle('muted',!S.voice);for(const x of document.querySelectorAll('.muteLbl'))x.textContent=S.voice?'Som':'Mudo'}
 function toggleMute(){S.voice=!S.voice;save();muteUI();if(S.voice)speak('Som ligado!');else try{speechSynthesis.cancel()}catch(e){}}
 function home(){$('livre').hidden=true;
@@ -1071,11 +1074,12 @@ $('bgPick').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target.id
 function livre(){$('home').hidden=true;$('lesson').hidden=true;$('sheet').hidden=true;$('livre').hidden=false;$('livre').classList.toggle('canhoto',S.hand==='e');lvTools();lvColors();requestAnimationFrame(()=>{const first=!LV.w;lvSetup();if(first)lvLoad()});speak(`Solte sua criatividade${nm()?', '+nm():''}! Desenhe o que quiser.`)}
 addEventListener('resize',()=>{if(!$('livre').hidden)lvSetup()});
 $('livreBtn').onclick=()=>{location.hash='livre'};
-$('muteBtn').onclick=toggleMute;$('muteHome').onclick=toggleMute;
+$('muteBtn').onclick=toggleMute;
+$('themeBtn').onclick=()=>{S.theme=S.theme==='escuro'?'claro':'escuro';save();themeUI()};$('muteHome').onclick=toggleMute;
 
 function route(){const m=location.hash.match(/^#licao-(\d+)$/),f=location.hash.match(/^#folha-([A-Za-z0-9]|c-[a-z]|nome)$/);if(m&&L[m[1]-1])open(m[1]-1);else if(f)sheet(f[1]);else if(location.hash==='#livre')livre();else home()}
 addEventListener('hashchange',route);
-$('heroArt').innerHTML=full(L[18]);muteUI();
+$('heroArt').innerHTML=full(L[18]);muteUI();themeUI();
 route();
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
