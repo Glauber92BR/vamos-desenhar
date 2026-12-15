@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vamos desenhar</title>
+<meta name="claude:search" content="Aplicativo infantil para aprender a desenhar no papel, com aulas curtas passo a passo. Cada aula mostra um traço novo por vez em laranja sobre uma folha branca e lê a instrução em voz alta, desde como segurar o lápis e a força do traço até formas, desenhos simples, pintura, sombreamento e detalhes. Interface colorida com botões grandes para tablet, estrelas de progresso e dicas para os pais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcf3a,#1d2340);--ink:light-dark(#1d2340,#fff6d6);--card:light-dark(#fff8e0,#283062);--hi:#ff5a36;--blue:#2f6fe4;--paper:#fffdf7;--pen:#3a3a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;min-height:52px;padding:8px 22px;font-weight:800;font-size:20px;color:#fff;background:var(--blue);display:inline-flex;align-items:center;gap:10px;justify-content:center}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--hi);outline-offset:3px}
+button.ghost{background:var(--card);color:var(--ink)}button.go{background:var(--hi)}
+.paper{background:var(--paper);border-radius:24px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.paper svg{display:block;width:100%;height:auto}
+svg .done{color:var(--pen)}svg .now{color:var(--hi)}
+svg text{fill:currentColor;stroke:none;font:700 19px "Baloo 2",sans-serif;text-anchor:middle}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffcf3a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+<style>
+#home{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:12px 0 28px}
+.hero h1{font-size:clamp(44px,7vw,72px);font-weight:800}
+.hero p{font-size:20px;max-width:30em;margin:14px 0 22px}
+.hero .paper{transform:rotate(2deg);padding:8px}
+.kit{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:16px}
+.kit span{background:var(--card);border-radius:99px;padding:4px 14px;font-weight:700}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .paper{max-width:420px}}
+</style>
+<main id="home">
+  <section class="hero">
+    <div>
+      <h1 id="hi">Vamos desenhar!</h1>
+      <p>Aulas curtinhas, um traço de cada vez. O app mostra e fala, e ela desenha no papel.</p>
+      <div class="heroBtns"><button class="go" id="startBtn">Começar</button><button id="abcBtn" class="abc">ABC</button><button class="ghost" id="cfgBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Ajustes</button></div>
+      <div class="kit"><span>Folha branca</span><span>Lápis grosso</span><span>Borracha</span><span>Lápis de cor</span></div>
+    </div>
+    <div class="paper" id="heroArt"></div>
+  </section>
+
+<style>
+.mod{margin-top:34px}
+.mod h2{font-size:32px;font-weight:800;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.mod h2 small{font-size:17px;font-weight:600;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin-top:14px}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:10px;display:flex;flex-direction:column;align-items:stretch;text-align:start;gap:6px;min-height:0;font-size:18px;position:relative}
+.card .paper{border-radius:14px;box-shadow:none}
+.card b{font-size:15px;opacity:.7;font-weight:700}
+.card .star{position:absolute;top:4px;right:4px;width:42px}
+.card.next{outline:4px solid var(--hi)}
+.card .pl{position:absolute;left:14px;top:14px;width:50px;height:50px;border-radius:50%;background:#22a84a;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.card .pl svg{width:46%;margin-left:8%}
+.card .tag{position:absolute;top:14px;left:14px;background:var(--hi);color:#fff;border-radius:99px;padding:0 10px;font-size:14px}
+</style>
+  <div id="mods"></div>
+<style>
+.heroBtns{display:flex;flex-wrap:wrap;gap:12px}
+.abc{background:#e84a8a;font-size:24px;letter-spacing:.04em}
+#cfg{position:fixed;inset:0;background:rgba(20,24,50,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+#cfg .box{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:14px}
+#cfg h3{font-size:28px}
+#cfg label{font-weight:700;display:flex;flex-direction:column;gap:6px}
+#cfg input,#cfg select{font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid rgba(0,0,0,.2);background:#fff;color:#1d2340;min-height:48px}
+#cfg input[type=range]{padding:0;border:0;background:none}
+#cfg small{font-weight:500;opacity:.8;font-size:14px}
+#cfg .row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<div id="cfg" hidden>
+  <div class="box" role="dialog" aria-label="Ajustes">
+    <h3>Ajustes (para os pais)</h3>
+    <label>Nome da criança<input id="cfgName" maxlength="20" autocomplete="off" placeholder="Ex.: Sofia"></label>
+    <label>Voz<select id="cfgVoice"></select><small>As vozes vêm do próprio tablet. No Android, as do Google soam mais naturais. Para baixar vozes melhores: Configurações › Acessibilidade › Texto para fala › Mecanismo do Google › Instalar dados de voz › Português (Brasil).</small></label>
+    <label>Velocidade da fala<input id="cfgRate" type="range" min="0.7" max="1.2" step="0.05"></label>
+    <label style="flex-direction:row;align-items:center;gap:10px"><input id="cfgOn" type="checkbox" style="width:28px;min-height:28px"> Voz ligada</label>
+    <div class="row"><button class="ghost" id="cfgTest" style="background:#fff;color:#1d2340">Testar voz</button><button class="go" id="cfgOk">Pronto</button></div>
+  </div>
+</div>
+
+<style>
+.pais{margin-top:44px;background:var(--card);border-radius:22px;padding:6px 22px}
+.pais summary{font-size:24px;font-weight:800;cursor:pointer;padding:12px 0;min-height:44px}
+.pais li{margin:6px 0}
+</style>
+  <details class="pais">
+    <summary>Como usar (para os pais)</summary>
+    <ul>
+      <li><b>Uma aula por dia</b>, de 10 a 15 minutos. Pare enquanto ela ainda está gostando.</li>
+      <li>Toque em <b>Próximo</b> só depois que ela copiar o traço no papel. A parte laranja é o traço novo; a parte cinza ela já fez.</li>
+      <li>Pode repetir aulas à vontade. As de linhas e formas valem a pena fazer várias vezes.</li>
+      <li>Elogie o esforço ("você foi bem devagar!") mais do que o resultado ("ficou perfeito").</li>
+      <li>Desenho torto é normal aos 5 anos. O objetivo é ganhar confiança e controle da mão.</li>
+      <li>Para usar no tablet como app: no Chrome, abra o menu ⋮ e toque em <b>Adicionar à tela inicial</b>.</li>
+    </ul>
+  </details>
+</main>
+
+<style>
+#lesson{min-height:100vh;display:flex;flex-direction:column;padding:14px 18px 20px;max-width:1300px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h2{font-size:clamp(24px,4vw,36px);font-weight:800;flex:1}
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:14px}
+.stage .paper{padding:6px;max-height:calc(100vh - 120px);aspect-ratio:1;justify-self:center;width:100%;max-width:calc(100vh - 120px)}
+.side{display:flex;flex-direction:column;gap:18px}
+.stepno{font-size:18px;font-weight:700;opacity:.75}
+.say{font-size:clamp(24px,3.2vw,34px);font-weight:700;line-height:1.25;margin:0}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--card)}
+.dots i.on{background:var(--hi)}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.ib{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;font-weight:700}
+.ib button{width:84px;height:84px;border-radius:50%;padding:0;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.ib button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.ib.big button{width:116px;height:116px}
+.ib svg{width:46%;height:46%}
+.b-go{background:#22a84a}.b-back{background:var(--blue)}.b-re{background:#ff9f1c}.b-home{background:#7b5cd6}.b-snd{background:#e84a8a}
+.ib button:disabled{opacity:.3;box-shadow:none}
+.playov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,253,247,.6);border-radius:24px}
+.playov button{width:170px;height:170px;border-radius:50%;background:#22a84a;box-shadow:0 8px 0 rgba(0,0,0,.2);animation:pulse 1.6s ease-in-out infinite}
+.playov svg{width:45%;height:45%;margin-left:10%}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.stage .paper{position:relative}
+.tip{background:var(--card);border-radius:18px;padding:4px 16px;font-size:16px}
+.tip summary{font-weight:700;cursor:pointer;min-height:44px;padding-top:8px}
+.donebox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.donebox svg{width:120px}
+@media (orientation:portrait),(max-width:760px){.stage{grid-template-columns:1fr;align-items:start}.stage .paper{max-width:min(100%,62vh)}}
+</style>
+<main id="lesson" hidden>
+  <div class="top">
+    <div class="ib"><button class="b-home" id="backBtn" aria-label="Início"><svg viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11L12 3l9 8h-3v9h-4.5v-6h-3v6H6v-9z"/></svg></button>Início</div>
+    <h2 id="lTitle"></h2>
+    
+  </div>
+  <div class="stage">
+    <div class="paper"><svg id="art" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></svg>
+      <div class="playov" id="playov"><button id="playBtn" aria-label="Começar"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3.5v17a1 1 0 001.5.9l14-8.5a1 1 0 000-1.8l-14-8.5A1 1 0 006 3.5z"/></svg></button></div></div>
+    <div class="side" id="side">
+      <div class="dots" id="dots"></div>
+      <div class="stepno" id="stepNo"></div>
+      <p class="say" id="say"></p>
+      <div class="ctl">
+        <div class="ib"><button class="b-back" id="prevBtn" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7M7 12h13"/></svg></button>Voltar</div>
+        <div class="ib"><button class="b-snd" id="againBtn" aria-label="Ouvir de novo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l6 5V4L7 9z" fill="#fff"/><path d="M16.5 8.5a5 5 0 010 7M19.5 5.5a9 9 0 010 13"/></svg></button>Ouvir</div>
+        <div class="ib"><button class="b-re" id="restartBtn" aria-label="Recomeçar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8 8.5 8.5 0 00-6 2.5L4 8.5"/><path d="M4 3.5v5h5"/></svg></button>Recomeçar</div>
+        <div class="ib big"><button class="b-go" id="nextBtn" aria-label="Próximo"></button><span id="nextLbl">Próximo</span></div>
+      </div>
+      <details class="tip"><summary>Dica para os pais</summary><p id="tip"></p></details>
+    </div>
+    <div class="side donebox" id="donebox" hidden>
+      <svg viewBox="0 0 100 100"><path d="M50 6l13 27 29 4-21 20 5 29-26-14-26 14 5-29L8 37l29-4z" fill="#ffcf3a" stroke="#ff5a36" stroke-width="5" stroke-linejoin="round"/></svg>
+      <p class="say" id="doneSay"></p>
+      <div class="ctl" style="justify-content:center">
+        <div class="ib"><button class="b-re" id="replayBtn" aria-label="Fazer de novo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8 8.5 8.5 0 00-6 2.5L4 8.5"/><path d="M4 3.5v5h5"/></svg></button>De novo</div>
+        <div class="ib big"><button class="b-go" id="starBtn" aria-label="Ganhar estrela e voltar ao início"><svg viewBox="0 0 100 100" style="width:58%;height:58%"><path d="M50 6l13 27 29 4-21 20 5 29-26-14-26 14 5-29L8 37l29-4z" fill="#ffcf3a" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg></button>Pegar estrela</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const F='fill="currentColor"', W='fill="#fffdf7" stroke="none"';
+const C=(x,y,r,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" ${a}/>`;
+const E=(x,y,rx,ry,a='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${a}/>`;
+const P=(d,a='')=>`<path d="${d}" ${a}/>`;
+const R=(x,y,w,h,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${a}/>`;
+const T=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`;
+const zig=(x0,x1,y,a,st)=>{let d=`M${x0} ${y}`,u=true;for(let x=x0+st;x<=x1;x+=st,u=!u)d+=` L${x} ${y+(u?-a:a)}`;return d};
+const wave=(x0,x1,y,a,w)=>{let d=`M${x0} ${y}`,u=true;for(let x=x0;x<x1;x+=w,u=!u)d+=` q${w/2} ${u?-a*2:a*2} ${w} 0`;return d};
+const spiral=(cx,cy,r,turns)=>{let d='';for(let t=0;t<=1.0001;t+=.01){const g=t*turns*2*Math.PI,q=r*t;d+=(d?' L':'M')+(cx+q*Math.cos(g)).toFixed(1)+' '+(cy+q*Math.sin(g)).toFixed(1)}return d};
+const rays=(cx,cy,r1,r2,n)=>{let d='';for(let i=0;i<n;i++){const g=i/n*2*Math.PI,c=Math.cos(g),s=Math.sin(g);d+=`M${(cx+r1*c).toFixed(1)} ${(cy+r1*s).toFixed(1)} L${(cx+r2*c).toFixed(1)} ${(cy+r2*s).toFixed(1)} `}return d};
+const hatch=(x0,y0,x1,y1,g,back)=>{let d='',h=y1-y0;for(let c=x0-h;c<=x1;c+=g)d+=back?`M${c} ${y0} L${c+h} ${y1} `:`M${c} ${y1} L${c+h} ${y0} `;return d};
+const clip=(id,shape,inner)=>`<clipPath id="${id}">${shape}</clipPath><g clip-path="url(#${id})">${inner}</g>`;
+
+/* peças reaproveitadas */
+const pencil=R(50,185,30,30,'rx="5"')+R(80,185,210,30)+P('M290 185 L345 200 L290 215')+P('M330 196 L345 200 L330 204Z',F);
+const cat={
+ head:C(200,140,70), ears:P('M147 95 L150 40 L188 73 M253 95 L250 40 L212 73'),
+ body:P('M152 190 C108 255 118 370 200 370 C282 370 292 255 248 190'),
+ eyes:E(175,130,10,14)+E(225,130,10,14), nose:P('M191 154 H209 L200 165Z',F),
+ mouth:P('M200 165 Q192 180 180 173 M200 165 Q208 180 220 173'),
+ whisk:P('M165 158 L112 148 M165 167 L112 172 M235 158 L288 148 M235 167 L288 172'),
+ paws:P('M162 370 Q174 342 186 370 M214 370 Q226 342 238 370'), tail:P('M280 345 C340 345 345 275 312 245')
+};
+const petals=[0,60,120,180,240,300].map(a=>{const r=a*Math.PI/180,x=(200+62*Math.cos(r)).toFixed(1),y=(140+62*Math.sin(r)).toFixed(1);return E(x,y,32,20,`transform="rotate(${a} ${x} ${y})"`)}).join('');
+const scales=[170,200,230].map(x=>[172,200,228].map(y=>P(`M${x} ${y-11} q14 11 0 22`)).join('')).join('');
+const almond='M60 200 Q200 90 340 200 Q200 310 60 200Z';
+const lashes=(()=>{let d='';for(const t of[.14,.28,.42,.58,.72,.86]){const u=1-t,x=u*u*60+2*t*u*200+t*t*340,y=u*u*200+2*t*u*90+t*t*200,dx=x-200,dy=y-250,m=Math.hypot(dx,dy);d+=`M${x.toFixed(1)} ${y.toFixed(1)} l${(dx/m*30).toFixed(1)} ${(dy/m*30).toFixed(1)} `}return d})();
+const fur=(()=>{let d='';for(let r=0;r<5;r++)for(let c=0;c<7;c++)d+=`M${40+c*21+(r%2)*10} ${58+r*24} l8 -13 `;return d})();
+const fish=(()=>{let d='';for(let r=0;r<5;r++)for(let x=214+(r%2)*12;x+24<=370;x+=24)d+=`M${x} ${56+r*24} a12 12 0 0 0 24 0 `;return d})();
+const bricks=(()=>{let d='M30 230 H190 V370 H30Z ';for(let y=258;y<370;y+=28)d+=`M30 ${y} H190 `;for(let r=0;r<5;r++)for(let x=30+(r%2?20:40);x<190;x+=40)d+=`M${x} ${230+r*28} v28 `;return d})();
+const grass=(()=>{let d='M210 360 H370 ';let i=0;for(let x=218;x<=362;x+=12,i++)d+=`M${x} 360 q${i%2?5:-5} -22 ${i%2?9:-3} -${34+(i%3)*12} `;return d})();
+const tufts=x=>`M${x} 350 l-7 -16 M${x} 350 v-20 M${x} 350 l7 -16 `;
+const sun=(x,y,r)=>C(x,y,r)+P(rays(x,y,r+8,r+18,8));
+const sp=(x,y,r)=>P(`M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z`);
+const star5=(x,y,r,a='')=>{let d='';for(let i=0;i<10;i++){const g=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;d+=(d?' L':'M')+(x+q*Math.cos(g)).toFixed(1)+' '+(y+q*Math.sin(g)).toFixed(1)}return P(d+'Z',a)};
+const cloud=(x,y)=>P(`M${x-50} ${y+20} a20 20 0 0 1 10 -36 a26 26 0 0 1 46 -8 a22 22 0 0 1 34 22 a17 17 0 0 1 10 22 Z`);
+const cheeks=(x1,x2,y)=>C(x1,y,9,F+' opacity=".25" stroke="none"')+C(x2,y,9,F+' opacity=".25" stroke="none"');
+const girl={
+ head:C(200,110,55),
+ hair:P('M143 118 C138 42 262 42 257 118 M152 85 Q175 100 200 78 Q225 100 248 85'),
+ pig:E(130,125,15,28)+E(270,125,15,28)+P('M130 97 l-13 -9 v18Z M130 97 l13 -9 v18Z M270 97 l-13 -9 v18Z M270 97 l13 -9 v18Z'),
+ face:C(180,108,6,F)+C(220,108,6,F)+P('M180 132 Q200 148 220 132')+cheeks(165,235,128),
+ dress:P('M182 164 H218 L268 300 H132Z'),
+ arms:P('M186 185 L142 245 M214 185 L258 245')+C(139,250,8)+C(261,250,8),
+ legs:P('M180 300 V352 M220 300 V352')+E(170,358,14,7,F)+E(230,358,14,7,F)
+};
+/* abecedário: letra bastão, um traço por passo */
+const PAUTA=P('M100 50 H300 M100 270 H300','stroke-dasharray="6 9" stroke-width="2" opacity=".45"');
+const DN='Uma linha em pé, de cima para baixo.',UP='Uma linha em pé, de baixo para cima.',TOP='Uma linha deitada lá em cima, da esquerda para a direita.',MID='Uma linha deitada no meio.',BOT='Uma linha deitada embaixo.';
+const CC='M262 85 C230 35 140 45 135 160 C140 275 230 285 262 235',OO='M200 50 A72 110 0 1 0 200 270 A72 110 0 1 0 200 50',PB='M140 50 H200 C265 50 265 165 200 165 H140';
+const ABC=[
+['A','abelha','🐝',[['M200 50 L130 270','Uma linha inclinada: lá de cima, descendo para a esquerda.'],['M200 50 L270 270','Outra inclinada, do mesmo topo, descendo para a direita.'],['M155 195 H245','Um tracinho deitado no meio, ligando as duas.']]],
+['B','bola','⚽',[['M140 50 V270',DN],['M140 50 H200 C255 50 255 160 200 160 H140','Uma barriguinha em cima.'],['M140 160 H210 C272 160 272 270 210 270 H140','Uma barriga maior embaixo.']]],
+['C','casa','🏠',[[CC,'Uma curva grande, como uma lua: comece em cima e gire para a esquerda.']]],
+['D','dado','🎲',[['M140 50 V270',DN],['M140 50 H175 C292 50 292 270 175 270 H140','Uma barrigona do lado, de cima até embaixo.']]],
+['E','elefante','🐘',[['M140 50 V270',DN],['M140 50 H260',TOP],['M140 160 H240',MID],['M140 270 H260',BOT]]],
+['F','flor','🌸',[['M140 50 V270',DN],['M140 50 H260',TOP],['M140 160 H240',MID]]],
+['G','gato','🐱',[[CC,'Uma curva grande, igual à do C.'],['M262 235 V170 H205','Uma linha subindo e um tracinho para dentro.']]],
+['H','hipopótamo','🦛',[['M140 50 V270',DN],['M260 50 V270','Outra linha em pé, do outro lado.'],['M140 160 H260','Uma linha deitada no meio, ligando as duas.']]],
+['I','ilha','🏝️',[['M200 50 V270','Só uma linha em pé, de cima para baixo. Fácil!']]],
+['J','jacaré','🐊',[['M240 50 V210 C240 290 140 290 140 225','Uma linha em pé que faz uma curvinha embaixo, como um guarda-chuva.']]],
+['K','kiwi','🥝',[['M140 50 V270',DN],['M260 50 L140 170','Uma inclinada, de cima até o meio da primeira.'],['M178 132 L262 270','Outra inclinada, descendo até embaixo.']]],
+['L','leão','🦁',[['M140 50 V270',DN],['M140 270 H255',BOT]]],
+['M','macaco','🐒',[['M130 270 V50',UP],['M130 50 L200 180 L270 50','Desce até o meio e sobe, como um V.'],['M270 50 V270',DN]]],
+['N','navio','🚢',[['M140 270 V50',UP],['M140 50 L260 270','Uma inclinada, descendo até o outro lado.'],['M260 270 V50',UP]]],
+['O','ovo','🥚',[[OO,'Uma bola: comece em cima e gire para a esquerda até fechar.']]],
+['P','pato','🦆',[['M140 50 V270',DN],[PB,'Uma barriguinha em cima.']]],
+['Q','queijo','🧀',[[OO,'Uma bola, igual à do O.'],['M215 215 L272 282','Um tracinho inclinado embaixo, como um rabinho.']]],
+['R','rato','🐭',[['M140 50 V270',DN],[PB,'Uma barriguinha em cima, igual à do P.'],['M195 165 L265 270','Uma perninha inclinada, descendo.']]],
+['S','sol','☀️',[['M260 85 C240 40 140 40 145 105 C150 160 255 150 258 215 C262 285 150 285 135 235','Uma cobrinha: curva para um lado, depois para o outro.']]],
+['T','tartaruga','🐢',[['M130 50 H270',TOP],['M200 50 V270','Uma linha em pé, bem no meio.']]],
+['U','uva','🍇',[['M140 50 V200 C140 292 260 292 260 200 V50','Desce, faz uma curva embaixo e sobe.']]],
+['V','vaca','🐄',[['M130 50 L200 270 L270 50','Desce inclinada até embaixo e sobe do outro lado.']]],
+['W','waffle','🧇',[['M115 50 L158 270 L200 120 L242 270 L285 50','Desce, sobe, desce, sobe: um zigue-zague grande.']]],
+['X','xícara','☕',[['M135 50 L265 270','Uma inclinada, descendo para a direita.'],['M265 50 L135 270','Outra inclinada, cruzando a primeira.']]],
+['Y','yoga','🧘',[['M135 50 L200 160','Uma inclinada até o meio.'],['M265 50 L200 160','Outra inclinada até o meio.'],['M200 160 V270','Uma linha em pé, do meio até embaixo.']]],
+['Z','zebra','🦓',[['M135 50 H265',TOP],['M265 50 L135 270','Uma inclinada, descendo para a esquerda.'],['M135 270 H265',BOT]]]];
+const LET=Object.fromEntries(ABC.map(a=>[a[0],a[3]]));
+function nameSteps(){
+ const nm=(S.name||'').trim(),ls=[...nm.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase()].filter(c=>LET[c]);
+ if(!ls.length)return[['Peça para o papai ou a mamãe colocar o seu nome nos Ajustes, lá na tela de início.',T(200,210,'?')]];
+ const n=ls.length,s=Math.min(1,380/(n*170)),w=170*s,x0=200-n*w/2;
+ const g=(c,i)=>`<g transform="translate(${(x0+(i+.5)*w-200*s).toFixed(1)} ${(200-160*s).toFixed(1)}) scale(${s.toFixed(3)})">${LET[c].map(t=>P(t[0],'stroke-width="9"')).join('')}</g>`;
+ return[...ls.map((c,i)=>[(i?'':'Vamos escrever o seu nome! ')+`Agora a letra ${c}.`,g(c,i)]),[`Esse é o seu nome, ${nm}! Que lindo!`,sp(60,80,12)+sp(340,320,12)+sp(340,80,9)]];
+}
+
+const MODS=[
+ {t:'Prepare a mão',s:'como segurar e quanta força usar'},
+ {t:'Linhas e formas',s:'o alfabeto do desenho'},
+ {t:'Desenhos com formas',s:'juntando formas para fazer coisas'},
+ {t:'Amigos especiais',s:'princesa, sereia, unicórnio, capivara e mais'},
+ {t:'Coisas fofas',s:'coração, estrela, bolo, sorvete e castelo'},
+ {t:'Pintar e sombrear',s:'claro, escuro e sombra'},
+ {t:'Detalhes',s:'o capricho final'},
+ {t:'Abecedário',s:'as letras, uma por uma, e o seu nome'}];
+
+const L=[
+{m:0,t:'Como segurar o lápis',tip:'Lápis grosso ou triangular ajuda bastante. Um truque usado por terapeutas ocupacionais: giz de cera quebrado em pedacinhos faz a criança pegar em pinça naturalmente.',st:[
+ ['Olha o lápis! Atrás fica a borracha e na frente fica a ponta.',pencil+T(65,170,'borracha')+T(325,245,'ponta')],
+ ['Pegue o lápis com o polegar e o indicador, como o biquinho de um passarinho.',C(262,163,22)+C(262,237,22)+T(262,128,'polegar')+T(290,290,'indicador')],
+ ['Agora o lápis descansa no dedo do meio, que fica embaixo, de apoio.',C(214,248,18)+T(160,300,'dedo do meio')],
+ ['Mão molinha! Não aperte forte, senão a mão cansa rapidinho.',P(wave(180,330,60,10,30))+T(255,100,'mão molinha')]]},
+{m:0,t:'A força do lápis',tip:'Peça para ela fazer os três tipos de linha numa folha e comparar. Se ela apertar forte demais no meio de um desenho, lembre: "força de pena!"',st:[
+ ['Tem três jeitos de apertar o lápis. O primeiro é força de pena: bem levinho, a linha fica clarinha.',P(zig(110,350,90,18,24),'stroke-width="2" opacity=".35"')+T(55,96,'pena')],
+ ['O segundo é força de gato: um pouquinho mais forte.',P(zig(110,350,200,18,24),'stroke-width="3.5" opacity=".65"')+T(55,206,'gato')],
+ ['O terceiro é força de elefante: bem forte! A linha fica escura.',P(zig(110,350,310,18,24),'stroke-width="7"')+T(55,316,'elefante')],
+ ['Dica de ouro: comece todo desenho com força de pena. Se errar, é só apagar!',E(230,90,140,40,'stroke-dasharray="4 12" stroke-width="3"')]]},
+{m:1,t:'Linhas',tip:'Essa aula vale repetir muitas vezes. Dá para fazer em papel grande, com giz de cera, ou até no chão com giz.',st:[
+ ['Linha em pé: comece em cima e desça, como chuva caindo.',P('M50 40 V140 M85 40 V140 M120 40 V140')+T(85,172,'em pé')],
+ ['Linha deitada: vá da esquerda para a direita, como um carrinho andando.',P('M220 55 H350 M220 90 H350 M220 125 H350')+T(285,172,'deitada')],
+ ['Ondinha: sobe e desce devagar, como o mar.',P(wave(40,360,225,14,40))+T(200,268,'ondinha')],
+ ['Zigue-zague: sobe e desce com pontinhas, como dente de jacaré.',P(zig(40,230,320,22,19))+T(135,372,'zigue-zague')],
+ ['Caracol: comece no meio e vá girando para fora, bem devagar.',P(spiral(310,318,52,3))+T(310,393,'caracol')]]},
+{m:1,t:'Formas',tip:'Círculo torto é ótimo! O objetivo é mão firme e confiança, não perfeição.',st:[
+ ['Círculo: comece em cima e gire até voltar no mesmo lugar.',C(90,95,55)+T(90,180,'círculo')],
+ ['Quadrado: quatro lados do mesmo tamanho. Faça um lado de cada vez!',P('M165 40 H275 V150 H165Z')+T(220,180,'quadrado')],
+ ['Triângulo: três lados, com uma pontinha lá em cima.',P('M335 40 L385 150 H285Z')+T(335,180,'triângulo')],
+ ['Oval: é um círculo achatado, como um ovo deitado.',E(110,290,80,50)+T(110,370,'oval')],
+ ['Retângulo: igual ao quadrado, só que mais comprido.',P('M230 245 H370 V335 H230Z')+T(300,370,'retângulo')]]},
+{m:2,t:'Sol sorridente',tip:'Mostre que o desenho todo é feito de formas da aula anterior: um círculo, risquinhos e uma curva.',st:[
+ ['Desenhe um círculo grande no meio da folha.',C(200,200,80)],
+ ['Agora os raios: risquinhos em volta, sem encostar no círculo.',P(rays(200,200,100,140,10))],
+ ['Dois olhinhos: bolinhas pintadas.',C(172,185,9,F)+C(228,185,9,F)],
+ ['Um sorriso bem grande!',P('M160 222 Q200 262 240 222')],
+ ['Bochechas rosadas e pronto! Agora pinte o sol de amarelo.',C(143,212,12,F+' opacity=".3"')+C(257,212,12,F+' opacity=".3"')]]},
+{m:2,t:'Casinha',tip:'Se o telhado ficar maior ou menor que a parede, tudo bem. Pergunte quem mora na casa e deixe ela desenhar a família depois.',st:[
+ ['Um quadrado grande: é a parede da casa.',P('M110 180 H290 V350 H110Z')],
+ ['O telhado é um triângulo em cima do quadrado.',P('M95 180 L200 80 L305 180Z')],
+ ['A porta é um retângulo em pé, encostado no chão. Não esqueça a maçaneta!',P('M175 350 V265 H225 V350')+C(214,310,4,F)],
+ ['A janela: um quadradinho com uma cruz no meio.',P('M128 210 H170 V252 H128Z M149 210 V252 M128 231 H170')],
+ ['A chaminé, com uma fumacinha saindo.',P('M245 123 V92 H270 V147')+P('M258 80 q-14 -12 0 -24 q14 -12 0 -24')],
+ ['O chão com graminha. Sua casa está pronta!',P('M30 350 H370 '+tufts(55)+tufts(85)+tufts(320)+tufts(350))]]},
+{m:2,t:'Gatinho',tip:'Esse é o desenho mais longo até aqui. Se ela cansar, pare no corpo e termine no dia seguinte.',st:[
+ ['A cabeça é um círculo, lá em cima da folha.',cat.head],
+ ['Duas orelhas: triângulos em cima da cabeça.',cat.ears],
+ ['O corpo é uma curva grande, como uma gota embaixo da cabeça.',cat.body],
+ ['Dois olhos ovais.',cat.eyes],
+ ['Um narizinho de triângulo, e a boca parecendo um número três deitado.',cat.nose+cat.mouth],
+ ['Os bigodes: três... não, dois risquinhos de cada lado!',cat.whisk],
+ ['As patinhas embaixo e um rabo bem enroladinho. Miau!',cat.paws+cat.tail]]},
+{m:2,t:'Peixinho',tip:'As escamas são uma ótima prática de traço curto e repetido. Se ela quiser, deixe fazer mais.',st:[
+ ['O corpo do peixe é um oval bem grande.',E(180,200,110,70)],
+ ['O rabo é um triângulo com um cortezinho no meio.',P('M290 200 L360 145 L345 200 L360 255Z')],
+ ['Um olho com uma bolinha pintada dentro.',C(122,185,12)+C(122,185,5,F)],
+ ['Uma boquinha sorrindo.',P('M76 214 q10 8 20 0')],
+ ['A barbatana em cima, como uma colina.',P('M150 133 Q190 85 235 138')],
+ ['As escamas: curvinhas pequenas, uma do lado da outra.',scales],
+ ['Bolhas subindo! Bolinha pequena, grande e pequena.',C(60,120,8)+C(45,85,12)+C(68,48,6)]]},
+{m:2,t:'Flor',tip:'Ótimo momento para ela escolher as cores sozinha. Flor roxa com folha azul também vale!',st:[
+ ['O miolo da flor é um círculo pequeno.',C(200,140,30)],
+ ['As pétalas: ovais em volta do miolo, como um relógio.',petals],
+ ['O caule é uma linha que desce até o chão.',P('M200 234 C192 280 208 320 200 372')],
+ ['Duas folhas, uma de cada lado do caule.',P('M201 300 Q240 258 275 282 Q240 312 201 300Z M199 332 Q160 290 125 312 Q160 342 199 332Z')],
+ ['O chão, e agora pinte com suas cores favoritas!',P('M110 372 H290')]]},
+{m:5,t:'Pintar sem sair da linha',tip:'Pintar sempre na mesma direção deixa a pintura bonita e treina o controle da mão. Lápis de cor funciona melhor que canetinha aqui.',st:[
+ ['Desenhe um quadrado. Vamos pintar sem sair da linha!',P('M100 80 H300 V280 H100Z')],
+ ['Primeiro, pinte uma bordinha por dentro, bem devagar, colada na linha.',P('M110 90 H290 V270 H110Z','stroke-width="9" opacity=".35"')],
+ ['Agora pinte o meio com riscos sempre para o mesmo lado, como chuva com vento.',clip('k10',R(104,84,192,192),P(hatch(100,80,300,280,11),'stroke-width="3" opacity=".55"'))],
+ ['Sem buracos brancos e sem sair da linha. Que capricho!',P('M310 320 l18 18 l40 -46','stroke-width="7"')]]},
+{m:5,t:'Claro e escuro',tip:'Aqui ela junta a aula de força com a de pintura. Faça os três quadrados com o mesmo lápis, mudando só a força.',st:[
+ ['Desenhe três quadrados, um do lado do outro.',P('M30 130 H130 V270 H30Z M150 130 H250 V270 H150Z M270 130 H370 V270 H270Z')],
+ ['No primeiro, pinte com força de pena. Fica clarinho.',clip('k11a',R(30,130,100,140),P(hatch(30,130,130,270,14),'stroke-width="2" opacity=".35"'))+T(80,300,'claro')],
+ ['No segundo, força de gato. Fica médio.',clip('k11b',R(150,130,100,140),P(hatch(150,130,250,270,8),'stroke-width="3" opacity=".6"'))+T(200,300,'médio')],
+ ['No terceiro, força de elefante, e passe por cima de novo cruzando. Fica escuro!',clip('k11c',R(270,130,100,140),P(hatch(270,130,370,270,7)+hatch(270,130,370,270,7,1),'stroke-width="3.5" opacity=".9"'))+T(320,300,'escuro')],
+ ['Isso se chama sombreamento: claro onde bate o sol, escuro onde não bate.',sun(80,60,16)]]},
+{m:5,t:'Sombra na bola',tip:'Se tiver uma bola e uma lanterna em casa, mostre a sombra de verdade antes. Ela vai entender na hora.',st:[
+ ['Desenhe um sol no cantinho de cima.',sun(60,60,20)],
+ ['Agora uma bola grande: um círculo.',C(210,210,100)],
+ ['A sombra fica do lado contrário do sol. Pinte levinho essa parte.',clip('k12a',C(210,210,100),P('M0 0H400V400H0Z M90 185 a95 95 0 1 0 190 0 a95 95 0 1 0 -190 0',F+' fill-rule="evenodd" opacity=".28" stroke="none"'))],
+ ['Bem na beiradinha, pinte mais forte.',clip('k12b',C(210,210,100),P('M0 0H400V400H0Z M100 196 a100 100 0 1 0 200 0 a100 100 0 1 0 -200 0',F+' fill-rule="evenodd" opacity=".35" stroke="none"'))],
+ ['A sombra no chão: um oval achatado, do lado contrário do sol.',E(245,330,95,15,F+' opacity=".3" stroke="none"')],
+ ['Perto do sol, deixe um pedacinho branco: é o brilho! Parece que a bola é de verdade.',C(168,168,13,'stroke-dasharray="3 8" stroke-width="3"')+T(168,140,'brilho')]]},
+{m:6,t:'Olhos com vida',tip:'O brilho branco é o segredo que mais impressiona as crianças. Depois dessa aula, peça para ela colocar brilho nos olhos de todos os desenhos.',st:[
+ ['O formato do olho é como uma folha deitada.',P(almond)],
+ ['Dentro, um círculo grande: é a parte colorida do olho.',clip('k13a',P(almond),C(200,200,60))],
+ ['No meio, uma bolinha pintada bem escura.',C(200,200,28,F)],
+ ['Agora o truque: um pontinho branco sem pintar. É o brilho, que deixa o olho vivo!',C(218,182,11,W)],
+ ['Os cílios: risquinhos para fora, em cima do olho.',P(lashes)]]},
+{m:6,t:'Texturas',tip:'Texturas são traços curtos repetidos. Bom para treinar paciência: pode fazer só uma por dia.',st:[
+ ['Pelo: risquinhos curtos, todos inclinados para o mesmo lado.',P(fur,'stroke-width="3"')+T(110,195,'pelo')],
+ ['Escamas: curvinhas como a letra U, uma do lado da outra.',P(fish,'stroke-width="3"')+T(290,195,'escamas')],
+ ['Tijolos: linhas deitadas e risquinhos alternados, como um muro.',P(bricks,'stroke-width="3"')+T(110,394,'tijolos')],
+ ['Grama: linhas que sobem e se curvam, umas maiores e outras menores.',P(grass,'stroke-width="3"')+T(290,394,'grama')]]},
+{m:6,t:'Gatinho caprichado',tip:'A aula de formatura! Ela usa tudo: formas, força de pena, sombra, brilho e textura. Vale guardar ou pendurar esse desenho.',st:[
+ ['Desenhe o gatinho da outra aula, com força de pena.',Object.values(cat).join('')],
+ ['Listras: risquinhos na cabeça e curvinhas no corpo.',P('M200 72 v22 M184 75 v16 M216 75 v16 M128 258 q18 4 28 -6 M124 288 q20 4 30 -6 M127 318 q20 4 30 -6')],
+ ['Olhos vivos: pinte a bolinha do meio e deixe um brilho branco.',E(175,132,5,10,F)+E(225,132,5,10,F)+C(178,124,3,W)+C(228,124,3,W)],
+ ['A sombra: pinte levinho o lado do corpo, e um oval no chão.',clip('k15',P('M152 190 C108 255 118 370 200 370 C282 370 292 255 248 190Z'),P(hatch(235,190,300,372,9),'stroke-width="2.5" opacity=".5"'))+E(215,376,100,10,F+' opacity=".25" stroke="none"')],
+ ['Pelinho fofo nas bochechas: um zigue-zague de cada lado.',P('M131 150 l-10 4 l10 4 l-9 5 M269 150 l10 4 l-10 4 l9 5')],
+ ['Por último, assine seu nome no cantinho. Você é uma artista!',P('M290 392 q8 -18 16 0 t16 0 t16 0 q6 -10 16 -4','stroke-width="3"')]]},
+{m:3,t:'Menininha',tip:'Pergunte quem é a menininha: ela mesma, uma amiga, a mamãe criança? Dar nome ao desenho deixa tudo mais divertido.',st:[
+ ['A cabeça é um círculo, lá em cima da folha.',girl.head],
+ ['O cabelo: uma curva por cima da cabeça, e a franjinha.',girl.hair],
+ ['Maria-chiquinha! Um oval de cada lado, com um lacinho.',girl.pig],
+ ['O rosto: dois olhinhos, um sorriso e bochechas rosadas.',girl.face],
+ ['O vestido é um trapézio: pequeno em cima e largo embaixo.',girl.dress],
+ ['Os braços são duas linhas, com mãozinhas redondas.',girl.arms],
+ ['As pernas e os sapatinhos.',girl.legs],
+ ['Bolinhas no vestido e pronto! Que menina linda.',C(190,205,5,F)+C(215,230,5,F)+C(175,250,5,F)+C(225,270,5,F)+C(195,280,5,F)]]},
+{m:3,t:'Princesa',tip:'O vestido rodado é uma ótima prática de curva grande. Deixe ela inventar o reino e o nome da princesa.',st:[
+ ['A cabeça é um círculo.',C(200,130,48)],
+ ['A coroa em cima da cabeça, com três pontinhas e uma joia.',P('M162 92 L166 46 L183 68 L200 38 L217 68 L234 46 L238 92')+C(200,68,5,F)],
+ ['Cabelo comprido: uma curva de cada lado, descendo.',P('M154 115 C134 155 136 195 156 222 M246 115 C266 155 264 195 244 222')],
+ ['O rosto: olhinhos, sorriso e bochechas.',C(183,128,5,F)+C(217,128,5,F)+P('M185 148 Q200 160 215 148')+cheeks(170,230,146)],
+ ['A parte de cima do vestido: um trapézio pequeno.',P('M180 178 H220 L230 232 H170Z')],
+ ['A saia rodada: duas curvas abrindo e ondinhas embaixo.',P('M170 232 Q125 305 97 368 q25.75 -14 51.5 0 t51.5 0 t51.5 0 t51.5 0 Q275 305 230 232')],
+ ['Os braços, com mãozinhas.',P('M182 186 L152 240 M218 186 L248 240')+C(150,245,7)+C(250,245,7)],
+ ['Brilhos no vestido! Agora pinte com a cor que a princesa gosta.',sp(150,325,10)+sp(250,330,10)+sp(200,290,10)+sp(200,350,8)]]},
+{m:3,t:'Fadinha',tip:'Essa aula reaproveita a menininha. Se ela lembrar como faz, deixe desenhar a menina sozinha antes de ver o passo.',st:[
+ ['Desenhe a menininha da outra aula, com força de pena.',Object.values(girl).join('')],
+ ['Uma tiara pequena em cima do cabelo.',P('M176 64 l8 -14 l8 10 l8 -14 l8 14 l8 -10 l8 14')],
+ ['As asas: duas curvas grandes saindo das costas, uma de cada lado.',P('M180 178 C140 120 85 135 100 175 C110 200 150 200 180 190 M220 178 C260 120 315 135 300 175 C290 200 250 200 220 190')],
+ ['A varinha mágica: uma linha com uma estrela na ponta.',P('M261 250 L298 205')+star5(304,196,18)],
+ ['Brilhos de mágica voando em volta!',sp(335,120,12)+sp(75,280,10)+sp(340,300,10)+sp(70,60,8)]]},
+{m:3,t:'Unicórnio',tip:'Os olhos fechadinhos com cílios são fáceis e muito fofos. A crina pode ter todas as cores do arco-íris.',st:[
+ ['A cabeça do unicórnio é um oval em pé, bem grande.',E(200,190,75,90)],
+ ['O focinho: um oval deitado na parte de baixo, com duas narinas.',E(200,248,58,34)+C(183,250,5,F)+C(217,250,5,F)],
+ ['Duas orelhas: triângulos em cima.',P('M142 135 L132 78 L172 110 M258 135 L268 78 L228 110')],
+ ['O chifre mágico! Um triângulo comprido, com listrinhas.',P('M186 103 L200 28 L214 103 M189 85 L211 79 M192 65 L208 60 M195 46 L205 43')],
+ ['Olhinhos fechados, como um sorriso, com cílios.',P('M152 180 Q167 193 182 180 M218 180 Q233 193 248 180 M157 186 l-7 6 M167 189 v9 M177 186 l7 6 M223 186 l-7 6 M233 189 v9 M243 186 l7 6')],
+ ['A crina: curvas enroladinhas descendo pelo lado.',P('M172 106 q-38 -8 -46 22 q-28 10 -20 40 q-24 18 -8 44 q-20 24 6 46')],
+ ['Bochechas rosadas e estrelinhas. Pinte a crina de arco-íris!',cheeks(152,248,222)+sp(320,80,14)+sp(330,300,10)+sp(60,70,10)]]},
+{m:3,t:'Capivara',tip:'A capivara é quase um retângulo com cantos redondos. Ótima para mostrar que bicho de verdade também é feito de formas.',st:[
+ ['A cabeça é um retângulo com os cantos bem redondinhos.',R(40,170,120,85,'rx="40"')],
+ ['O corpo: uma curva grande e gordinha saindo da cabeça.',P('M150 172 C205 145 320 158 336 235 C346 290 300 312 250 312 H150 C122 312 106 292 108 256')],
+ ['Uma orelhinha pequena em cima da cabeça.',P('M126 174 a9 9 0 0 1 18 0')],
+ ['O olho, o nariz e a boquinha.',C(98,200,6,F)+P('M50 200 q7 7 0 14 M56 238 q12 8 24 0')],
+ ['As pernas são curtinhas, como retângulos.',P('M150 312 v30 h24 v-30 M282 306 v36 h24 v-33')],
+ ['Pelinhos: risquinhos pelo corpo.',P('M200 200 l7 -9 M240 192 l7 -9 M280 205 l7 -9 M215 240 l7 -9 M260 245 l7 -9 M300 255 l7 -9','stroke-width="3"')],
+ ['Uma laranja na cabeça! Capivara adora.',C(92,150,18)+P('M92 132 q4 -12 16 -10 q-4 10 -16 10Z')],
+ ['A água do lago, com ondinhas. Que capivara tranquila!',P(wave(20,380,362,5,30))]]},
+{m:3,t:'Coelhinho',tip:'As orelhas compridas são ovais em pé. Se ficarem tortas, diga que o coelhinho está escutando alguma coisa!',st:[
+ ['A cabeça é um círculo.',C(200,160,55)],
+ ['Duas orelhas compridas, ovais em pé, com outro oval dentro.',E(175,65,16,45)+E(225,65,16,45)+E(175,70,7,28)+E(225,70,7,28)],
+ ['O corpo: uma curva grande embaixo da cabeça.',P('M163 198 C120 250 125 360 200 360 C275 360 280 250 237 198')],
+ ['Os olhos, o narizinho e a boca.',C(180,150,6,F)+C(220,150,6,F)+E(200,172,7,5,F)+P('M200 177 v8 M200 185 q-8 6 -14 0 M200 185 q8 6 14 0')],
+ ['Bigodes: dois risquinhos de cada lado.',P('M172 176 l-32 -6 M172 184 l-32 6 M228 176 l32 -6 M228 184 l32 6')],
+ ['Os pés e um rabinho fofo, como uma nuvenzinha.',E(168,360,24,12)+E(232,360,24,12)+P('M270 318 q18 -10 18 8 q14 6 0 18 q-6 12 -18 0Z')]]},
+{m:4,t:'Borboleta',tip:'A borboleta é igual dos dois lados: ótimo para treinar espelho. Faça um lado, depois o outro.',st:[
+ ['O corpo é um oval comprido e fininho.',E(200,200,12,70)],
+ ['A cabeça e as anteninhas.',C(200,115,16)+P('M195 101 Q180 70 165 62 M205 101 Q220 70 235 62')+C(163,60,5,F)+C(237,60,5,F)],
+ ['As asas de cima: duas grandonas, uma de cada lado.',P('M190 170 C150 90 60 100 70 160 C78 205 150 215 190 200 M210 170 C250 90 340 100 330 160 C322 205 250 215 210 200')],
+ ['As asas de baixo, menores.',P('M190 210 C140 215 95 250 115 290 C135 320 180 285 192 245 M210 210 C260 215 305 250 285 290 C265 320 220 285 208 245')],
+ ['Círculos nas asas, iguaizinhos dos dois lados.',C(125,155,18)+C(275,155,18)+C(145,265,11)+C(255,265,11)],
+ ['Um rostinho feliz. Pinte bem colorido!',C(194,113,2.5,F)+C(206,113,2.5,F)+P('M195 121 q5 4 10 0','stroke-width="3"')]]},
+{m:4,t:'Arco-íris',tip:'Na hora de pintar: vermelho por fora, depois laranja, amarelo, verde, azul. Cada faixa entre duas linhas.',st:[
+ ['Um arco bem grande, como uma ponte.',P('M60 280 A140 140 0 0 1 340 280')],
+ ['Mais três arcos por dentro, cada um menor que o outro.',P('M85 280 A115 115 0 0 1 315 280 M110 280 A90 90 0 0 1 290 280 M135 280 A65 65 0 0 1 265 280')],
+ ['Uma nuvem em cada ponta do arco-íris.',cloud(95,285)+cloud(305,285)],
+ ['Carinhas felizes nas nuvens.',C(85,290,4,F)+C(105,290,4,F)+P('M88 300 q7 6 14 0')+C(295,290,4,F)+C(315,290,4,F)+P('M298 300 q7 6 14 0')],
+ ['Um solzinho no céu. Agora pinte as faixas de cores diferentes!',sun(330,70,20)]]},
+{m:4,t:'Sorvete',tip:'O xadrezinho da casquinha treina linhas retas cruzadas. Pode pintar a bola com o sabor preferido dela.',st:[
+ ['A casquinha é um triângulo de ponta para baixo.',P('M150 200 L200 360 L250 200Z')],
+ ['Xadrezinho na casquinha: linhas cruzadas.',clip('k_cone',P('M150 200 L200 360 L250 200Z'),P(hatch(150,200,250,360,22)+hatch(150,200,250,360,22,1),'stroke-width="3"'))],
+ ['A bola de sorvete: uma curva grande, com ondinhas embaixo.',P('M145 200 A58 58 0 1 1 255 200 q-13.75 12 -27.5 0 t-27.5 0 t-27.5 0 t-27.5 0')],
+ ['A calda escorrendo, como gotinhas.',P('M150 165 q11 14 22 0 q8 22 16 0 q11 14 22 0 q9 24 18 0 q11 14 22 0 q3 8 6 2')],
+ ['Granulado: risquinhos coloridos.',P('M175 145 l6 -4 M205 133 l2 7 M228 148 l-6 -3 M188 128 l6 3 M215 152 l5 4','stroke-width="3"')],
+ ['A cereja em cima! Hummm, que delícia.',C(200,110,13)+P('M200 97 q5 -18 18 -24')]]},
+{m:4,t:'Castelo',tip:'Castelo é feito só de retângulos e triângulos. Se ela gostar, depois desenhe a princesa morando nele.',st:[
+ ['O muro do castelo é um retângulo grande.',R(110,200,180,150)],
+ ['Em cima do muro, quadradinhos: sobe, anda, desce, anda.',P('M110 200 V182 H130 V200 H150 V182 H170 V200 H190 V182 H210 V200 H230 V182 H250 V200 H270 V182 H290 V200')],
+ ['Duas torres altas, uma de cada lado.',R(60,150,50,200)+R(290,150,50,200)],
+ ['Telhados de triângulo nas torres.',P('M55 150 L85 80 L115 150Z M285 150 L315 80 L345 150Z')],
+ ['Bandeirinhas lá no alto.',P('M85 80 V55 L105 62 L85 69 M315 80 V55 L335 62 L315 69')],
+ ['A porta, redondinha em cima.',P('M170 350 V290 A30 30 0 0 1 230 290 V350')],
+ ['Janelas: uma em cada torre e uma redonda no meio.',P('M77 210 v-12 a8 8 0 0 1 16 0 v12Z M307 210 v-12 a8 8 0 0 1 16 0 v12Z')+C(200,240,14)],
+ ['O chão com graminha. Um castelo de verdade!',P('M30 350 H370 '+tufts(45)+tufts(355))]]},
+{m:3,t:'Cachorrinho',tip:'As orelhas caídas são o que faz parecer cachorro. Pergunte qual vai ser o nome do cachorrinho.',st:[
+ ['A cabeça é um círculo grande.',C(200,150,65)],
+ ['Orelhas caídas, uma de cada lado, como gotas de cabeça para baixo.',P('M145 115 C110 110 95 170 115 205 C130 215 145 190 140 165 M255 115 C290 110 305 170 285 205 C270 215 255 190 260 165')],
+ ['O focinho é um oval, com o nariz pintado em cima.',E(200,182,32,22)+E(200,170,11,7,F)],
+ ['A boquinha e a língua para fora.',P('M200 177 v12 M200 189 q-10 8 -18 0 M200 189 q10 8 18 0 M193 196 q0 16 7 15 q7 -1 7 -15')],
+ ['Olhos pintados com um brilho branco.',C(175,135,8,F)+C(225,135,8,F)+C(178,132,2.5,W)+C(228,132,2.5,W)],
+ ['O corpo embaixo da cabeça.',P('M160 205 C130 250 135 350 200 350 C265 350 270 250 240 205')],
+ ['Coleira com uma medalhinha, patas e o rabinho abanando!',P('M163 214 Q200 232 237 214')+C(200,232,7)+E(172,350,20,10)+E(228,350,20,10)+P('M262 300 q35 -10 30 -45 M300 245 l8 -6 M305 262 l10 0')]]},
+{m:3,t:'Sereia',tip:'A cauda da sereia é uma curva comprida. Se ela quiser, dá para desenhar o mar e peixinhos em volta.',st:[
+ ['A cabeça é um círculo.',C(200,95,45)],
+ ['O cabelo: uma curva em cima e duas ondas compridas descendo.',P('M155 95 C150 45 250 45 245 95 M158 85 C120 125 150 160 120 200 M242 85 C280 125 250 160 280 200')],
+ ['O rosto: olhinhos, sorriso e bochechas.',C(183,95,5,F)+C(217,95,5,F)+P('M185 112 Q200 124 215 112')+cheeks(170,230,110)],
+ ['O corpo, com uma conchinha.',P('M182 140 L174 200 M218 140 L226 200 M178 165 q11 -14 22 0 q11 -14 22 0')],
+ ['Os braços.',P('M182 150 L145 195 M218 150 L255 195')],
+ ['A cauda: duas curvas compridas descendo.',P('M174 200 C165 270 200 300 215 340 M226 200 C240 260 245 300 235 340')],
+ ['A nadadeira no final da cauda.',P('M215 340 C190 365 178 385 200 385 C215 380 222 365 225 352 C230 366 245 380 262 380 C276 375 256 355 235 340')],
+ ['Escamas na cauda e bolhas no mar!',P('M185 225 a8 8 0 0 0 16 0 M205 225 a8 8 0 0 0 16 0 M195 252 a8 8 0 0 0 16 0 M215 252 a8 8 0 0 0 16 0 M205 280 a8 8 0 0 0 16 0','stroke-width="3"')+C(90,100,8)+C(75,70,12)+C(320,250,9)+C(335,220,5)]]},
+{m:3,t:'Pintinho',tip:'O pintinho é bem fácil e fica lindo pintado de amarelo. Ótimo para um dia em que ela estiver cansada.',st:[
+ ['A cabeça é um círculo pequeno.',C(200,130,50)],
+ ['O corpo: uma curva grande e redondinha embaixo.',P('M160 160 C80 200 100 335 200 335 C300 335 320 200 240 160')],
+ ['Olhinhos e o bico, que é um triângulo.',C(183,120,6,F)+C(217,120,6,F)+P('M190 135 L200 152 L210 135Z')],
+ ['Um topetinho em cima da cabeça.',P('M196 82 q-6 -20 10 -26 M204 82 q6 -18 22 -14')],
+ ['As asinhas, uma de cada lado.',P('M135 240 q-28 22 6 48 M265 240 q28 22 -6 48')],
+ ['Os pezinhos e as bochechas. Piu piu!',P('M180 335 v18 l-10 8 M180 353 l10 8 M220 335 v18 l-10 8 M220 353 l10 8')+cheeks(165,235,140)]]},
+{m:4,t:'Coração',tip:'Desenhar o coração em duas metades é bem mais fácil para a criança do que fazer de uma vez.',st:[
+ ['Metade do coração: do meio, sobe, faz uma curva e desce até a ponta.',P('M200 110 C190 90 170 70 140 70 C100 70 60 100 60 150 C60 220 120 270 200 330')],
+ ['A outra metade, igualzinha, do outro lado.',P('M200 110 C210 90 230 70 260 70 C300 70 340 100 340 150 C340 220 280 270 200 330')],
+ ['Olhos e um sorriso.',C(165,165,8,F)+C(235,165,8,F)+P('M170 200 Q200 230 230 200')],
+ ['Bochechas e coraçõezinhos voando!',cheeks(140,260,195)+P('M330 300 c-6 -10 -20 -4 -12 8 l12 10 l12 -10 c8 -12 -6 -18 -12 -8Z M70 310 c-5 -8 -16 -3 -10 6 l10 8 l10 -8 c6 -9 -5 -14 -10 -6Z')]]},
+{m:4,t:'Estrela',tip:'A estrela de 5 pontas é difícil aos 5 anos. Se ela travar, desenhe com pontinhos para ela ligar.',st:[
+ ['Uma estrela de cinco pontas: sobe, desce, sobe, desce... até voltar ao começo.',star5(200,210,150)],
+ ['Os olhinhos.',C(180,200,7,F)+C(220,200,7,F)],
+ ['Um sorrisinho e bochechas.',P('M185 225 Q200 240 215 225')+cheeks(165,235,222)],
+ ['Brilhinhos em volta. Pinte de amarelo!',sp(60,80,12)+sp(340,90,10)+sp(330,340,12)+sp(70,330,9)]]},
+{m:4,t:'Bolo de aniversário',tip:'Bom para fazer perto do aniversário de alguém da família e dar o desenho de presente.',st:[
+ ['A parte de baixo do bolo: um retângulo grande.',R(90,230,220,110,'rx="10"')],
+ ['O andar de cima: um retângulo menor.',R(125,160,150,70,'rx="10"')],
+ ['A cobertura escorrendo: ondinhas.',P(wave(90,310,258,8,27.5))],
+ ['Três velinhas em cima.',R(150,110,14,50)+R(193,110,14,50)+R(236,110,14,50)],
+ ['O foguinho das velas.',P('M157 102 q-9 -12 0 -26 q9 14 0 26Z M200 102 q-9 -12 0 -26 q9 14 0 26Z M243 102 q-9 -12 0 -26 q9 14 0 26Z')],
+ ['O prato e confeitos coloridos. Parabéns!',P('M60 345 H340')+C(130,300,5,F)+C(170,310,5,F)+C(215,298,5,F)+C(260,312,5,F)+C(160,195,5,F)+C(240,200,5,F)]]},
+...ABC.map(a=>({m:7,t:'Letra '+a[0],abc:1,tip:'Na escola, a letra de forma maiúscula (bastão) costuma vir primeiro. Siga a ordem dos traços: ajuda muito na hora de aprender a escrever.',st:[
+ ...a[3].map((s,k)=>[(k===0?`Vamos fazer a letra ${a[0]}! `:'')+s[1],(k===0?PAUTA:'')+P(s[0],'stroke-width="9"')]),
+ [`Esse é o ${a[0]}! ${a[0]} de ${a[1]}.`,`<text x="200" y="338" style="font-size:54px">${a[2]}</text><text x="200" y="388" style="font-size:30px">${a[0]} de ${a[1]}</text>`]]})),
+{m:7,t:'Meu nome',abc:1,tip:'Coloque o nome da criança nos Ajustes (na tela de início). A aula usa as letras do nome, uma de cada vez.',get st(){return nameSteps()}}
+];
+const ORDER=[...L.keys()].sort((a,b)=>L[a].m-L[b].m||a-b);
+const num=i=>ORDER.indexOf(i)+1;
+
+/* estado */
+let S={};try{S=JSON.parse(localStorage.getItem('desenhar-v1'))||{}}catch(e){}
+S.stars=S.stars||{};if(S.voice===undefined)S.voice=true;
+const save=()=>{try{localStorage.setItem('desenhar-v1',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const PLAY='<svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3.5v17a1 1 0 001.5.9l14-8.5a1 1 0 000-1.8l-14-8.5A1 1 0 006 3.5z"/></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const starSvg=on=>`<svg class="star" viewBox="0 0 100 100"><path d="M50 6l13 27 29 4-21 20 5 29-26-14-26 14 5-29L8 37l29-4z" fill="${on?'#ffcf3a':'none'}" stroke="${on?'#ff5a36':'currentColor'}" stroke-opacity="${on?1:.25}" stroke-width="6" stroke-linejoin="round"/></svg>`;
+const full=l=>`<svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g class="done">${l.st.map(s=>s[1]).join('')}</g></svg>`;
+const nextIdx=()=>{const d=ORDER.filter(k=>!L[k].abc),i=d.find(k=>!S.stars[k]);return i===undefined?d[0]:i};
+const nm=()=>(S.name||'').trim();
+
+/* voz */
+let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function pickVoice(){const pt=voices.filter(v=>/^pt/i.test(v.lang));return pt.find(v=>v.name===S.voiceName)||rankV(pt)[0]}
+function rankV(a){const sc=v=>(/pt[-_]BR/i.test(v.lang)?4:0)+(/google|natural|neural|online|network|premium|enhanced/i.test(v.name)?2:0);return[...a].sort((x,y)=>sc(y)-sc(x))}
+function speak(t){if(!S.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=S.rate||.95;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+
+/* animação do traço */
+function animate(g){
+ if(!g||reduce)return;
+ const els=[...g.querySelectorAll('path,line,circle,ellipse,rect,text')].filter(e=>!e.closest('clipPath'));
+ const items=els.map(el=>{const f=el.getAttribute('fill');const fade=el.tagName==='text'||(f&&f!=='none')||el.hasAttribute('stroke-dasharray');let len=0;if(!fade){try{len=el.getTotalLength()}catch(e){}}return{el,fade:fade||!len,len,d:fade||!len?.4:Math.min(1.8,Math.max(.4,len/240))}});
+ const sum=items.reduce((a,b)=>a+b.d,0),k=sum>4.5?4.5/sum:1;let t=.15;
+ for(const it of items){const{el}=it;if(it.fade){el.style.opacity=0}else{el.style.strokeDasharray=it.len+' '+it.len;el.style.strokeDashoffset=it.len}it.t=t;t+=it.d*k}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const it of items){const{el}=it,d=it.d*k;if(it.fade){el.style.transition=`opacity ${d}s ease ${it.t}s`;el.style.opacity=''}else{el.style.transition=`stroke-dashoffset ${d}s ease-in-out ${it.t}s`;el.style.strokeDashoffset=0}}}));
+}
+
+/* início */
+function home(){
+ $('lesson').hidden=true;$('home').hidden=false;try{speechSynthesis.cancel()}catch(e){}
+ const n=nextIdx();
+ $('hi').textContent=nm()?`Vamos desenhar, ${nm()}!`:'Vamos desenhar!';
+ $('startBtn').innerHTML=`<span style="width:26px;display:flex">${PLAY}</span>`+(Object.keys(S.stars).length?`Continuar: ${L[n].t}`:'Começar');
+ $('mods').innerHTML=MODS.map((m,mi)=>`<section class="mod"><h2>${m.t}<small>${m.s}</small></h2><div class="grid">${L.map((l,i)=>l.m!==mi?'':`<button class="card${i===n?' next':''}" data-i="${i}"><div class="paper">${full(l)}</div><span class="pl">${PLAY}</span>${i===n?'<span class="tag">Próxima</span>':''}${starSvg(S.stars[i])}<b>Aula ${num(i)}</b>${l.t}</button>`).join('')}</div></section>`).join('');
+}
+
+/* aula */
+let cur={i:0,s:0};
+function open(i){
+ cur={i,s:0};$('home').hidden=true;$('lesson').hidden=false;$('lTitle').textContent=`Aula ${num(i)}: ${L[i].t}`;$('tip').textContent=L[i].tip;$('tip').parentElement.open=false;window.scrollTo(0,0);
+ $('side').hidden=false;$('donebox').hidden=true;$('playov').hidden=false;
+ $('art').innerHTML=`<g class="done" opacity=".12">${L[i].st.map(x=>x[1]).join('')}</g>`;
+ const intro=(nm()?`Vamos lá, ${nm()}! `:'')+(L[i].abc?'Pegue o lápis e o papel. ':'Pegue o lápis e o papel. ')+'Toque no botão verde para começar!';$('say').textContent=intro;speak(intro);
+ $('stepNo').textContent=`${L[i].st.length} passos`;$('dots').innerHTML='';
+ for(const b of['prevBtn','againBtn','restartBtn','nextBtn'])$(b).disabled=true;
+}
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5l7 7-7 7M17 12H4"/></svg>';
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg>';
+function step(){
+ const l=L[cur.i],s=cur.s,n=l.st.length;
+ $('side').hidden=false;$('donebox').hidden=true;$('playov').hidden=true;
+ for(const b of['againBtn','restartBtn','nextBtn'])$(b).disabled=false;
+ $('art').innerHTML=l.st.map((x,k)=>k<=s?`<g class="${k<s?'done':'now'}">${x[1]}</g>`:'').join('');
+ animate($('art').querySelector('.now'));
+ $('say').textContent=l.st[s][0];
+ $('stepNo').textContent=`Passo ${s+1} de ${n}`;
+ $('dots').innerHTML=l.st.map((x,k)=>`<i class="${k<=s?'on':''}"></i>`).join('');
+ $('prevBtn').disabled=s===0;
+ $('nextBtn').innerHTML=s===n-1?CHECK:ARROW;$('nextLbl').textContent=s===n-1?'Terminei!':'Próximo';
+ speak(l.st[s][0]);
+}
+function finish(){
+ $('art').innerHTML=`<g class="done">${L[cur.i].st.map(x=>x[1]).join('')}</g>`;
+ $('side').hidden=true;$('donebox').hidden=false;
+ const t=`Muito bem${nm()?', '+nm():''}! Mostre seu desenho para alguém da família.`;$('doneSay').textContent=t;speak(t);
+}
+
+$('startBtn').onclick=()=>{location.hash='licao-'+(nextIdx()+1)};
+$('mods').onclick=e=>{const b=e.target.closest('.card');if(b)location.hash='licao-'+(+b.dataset.i+1)};
+$('backBtn').onclick=()=>{location.hash='inicio'};
+$('nextBtn').onclick=()=>{if(cur.s<L[cur.i].st.length-1){cur.s++;step()}else finish()};
+$('prevBtn').onclick=()=>{if(cur.s>0){cur.s--;step()}};
+$('againBtn').onclick=step;
+$('playBtn').onclick=()=>{cur.s=0;step()};
+$('restartBtn').onclick=()=>{cur.s=0;step()};
+$('replayBtn').onclick=()=>{cur.s=0;step()};
+$('starBtn').onclick=()=>{S.stars[cur.i]=true;save();speak((nm()||'Você')+' ganhou uma estrela!');location.hash='inicio'};
+$('abcBtn').onclick=()=>{const m=document.querySelectorAll('.mod');m[m.length-1].scrollIntoView({behavior:'smooth'})};
+function fillVoices(){const pt=rankV(voices.filter(v=>/^pt/i.test(v.lang))),cur=pickVoice();$('cfgVoice').innerHTML=pt.length?'':'<option>Voz padrão do aparelho</option>';for(const v of pt){const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';if(cur&&v.name===cur.name)o.selected=true;$('cfgVoice').append(o)}}
+$('cfgBtn').onclick=()=>{loadV();$('cfgName').value=S.name||'';$('cfgRate').value=S.rate||.95;$('cfgOn').checked=!!S.voice;fillVoices();$('cfg').hidden=false;$('cfgName').focus()};
+const cfgRead=()=>{S.name=$('cfgName').value.trim().slice(0,20);S.rate=+$('cfgRate').value;S.voice=$('cfgOn').checked;if($('cfgVoice').value&&voices.some(v=>v.name===$('cfgVoice').value))S.voiceName=$('cfgVoice').value;save()};
+$('cfgTest').onclick=()=>{cfgRead();const was=S.voice;S.voice=true;speak(`Oi${nm()?', '+nm():''}! Vamos desenhar juntos?`);S.voice=was};
+$('cfgOk').onclick=()=>{cfgRead();$('cfg').hidden=true;home()};
+$('cfg').onclick=e=>{if(e.target.id==='cfg'){cfgRead();$('cfg').hidden=true;home()}};
+document.addEventListener('keydown',e=>{if($('lesson').hidden)return;if(e.key==='ArrowRight')$('nextBtn').click();if(e.key==='ArrowLeft')$('prevBtn').click()});
+
+function route(){const m=location.hash.match(/^#licao-(\d+)$/);if(m&&L[m[1]-1])open(m[1]-1);else home()}
+addEventListener('hashchange',route);
+$('heroArt').innerHTML=full(L[18]);
+route();
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

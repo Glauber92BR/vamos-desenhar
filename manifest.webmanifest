@@ -1,0 +1,16 @@
+{
+  "name": "Vamos desenhar",
+  "short_name": "Desenhar",
+  "description": "Aulas de desenho e letras passo a passo para crianças",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffcf3a",
+  "theme_color": "#ffcf3a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
