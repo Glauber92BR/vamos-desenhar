@@ -45,7 +45,7 @@ svg text{fill:currentColor;stroke:none;font:700 19px "Baloo 2",sans-serif;text-a
     <div>
       <h1 id="hi">Vamos desenhar!</h1>
       <p>Aulas curtinhas, um traço de cada vez. O app mostra e fala, e ela desenha no papel.</p>
-      <div class="heroBtns"><button class="go" id="startBtn">Começar</button><button id="abcBtn" class="abc">ABC</button><button id="numBtn" class="abc" style="background:var(--blue)">123</button><button class="ghost" id="cfgBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Ajustes</button></div>
+      <div class="heroBtns"><div class="ib" style="flex-direction:row;gap:0"><button class="b-snd mute" id="muteHome" style="width:52px;height:52px;border-radius:16px" aria-label="Som ligado ou desligado"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l6 5V4L7 9z" fill="#fff"/><path class="w1" d="M16.5 8.5a5 5 0 010 7M19.5 5.5a9 9 0 010 13"/><path class="x1" d="M16 9l6 6M22 9l-6 6"/></svg></button></div><button class="go" id="startBtn">Começar</button><button id="abcBtn" class="abc">ABC</button><button id="numBtn" class="abc" style="background:var(--blue)">123</button><button class="ghost" id="cfgBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Ajustes</button></div>
       <div class="kit"><span>Folha branca</span><span>Lápis grosso</span><span>Borracha</span><span>Lápis de cor</span></div>
     </div>
     <div class="paper" id="heroArt"></div>
@@ -65,9 +65,14 @@ svg text{fill:currentColor;stroke:none;font:700 19px "Baloo 2",sans-serif;text-a
 .card .pl svg{width:46%;margin-left:8%}
 .card .tag{position:absolute;top:14px;left:14px;background:var(--hi);color:#fff;border-radius:99px;padding:0 10px;font-size:14px}
 </style>
+  <button class="livreCard" id="livreBtn"><svg viewBox="0 0 100 100"><path d="M50 8C25 8 8 26 8 48c0 20 15 30 28 30 8 0 9-6 9-10s4-8 10-8h12c15 0 25-10 25-25C92 20 73 8 50 8z" fill="#fff"/><circle cx="30" cy="38" r="7" fill="#ff3b30"/><circle cx="48" cy="26" r="7" fill="#ffd21f"/><circle cx="67" cy="32" r="7" fill="#22a84a"/><circle cx="74" cy="50" r="6" fill="#2f6fe4"/><path d="M60 90l24-34 7 5-24 34-9 3z" fill="#1d2340"/></svg><div><b>Solte sua criatividade</b><span>Desenhe, escreva e pinte do seu jeito, com dedo ou caneta</span></div></button>
   <div id="mods"></div>
 <style>
 .heroBtns{display:flex;flex-wrap:wrap;gap:12px}
+#home{position:relative}
+.mute .x1{display:none}.muted .mute{background:#8a8fa8}.muted .mute .w1{display:none}.muted .mute .x1{display:inline}
+.livreCard{margin-top:26px;width:100%;min-height:0;border-radius:26px;padding:18px 22px;display:flex;align-items:center;gap:18px;justify-content:flex-start;text-align:start;color:#fff;background:linear-gradient(100deg,#ff5a36,#ff6fb5 35%,#9b5de5 62%,#2f6fe4);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.livreCard svg{width:86px;flex:none}.livreCard b{display:block;font-size:clamp(26px,4vw,38px);line-height:1.05}.livreCard span{font-size:17px;font-weight:600;opacity:.95}
 .abc{background:#e84a8a;font-size:24px;letter-spacing:.04em}
 #cfg{position:fixed;inset:0;background:rgba(20,24,50,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
 #cfg .box{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:14px}
@@ -168,10 +173,56 @@ svg .guide{color:#8c8c8c}svg .done .start{display:none}
   <div class="pg" id="sheetPg"></div>
 </main>
 
+<style>
+#livre{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:10px 12px;gap:10px}
+#livre .lvTop{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+#livre .lvTop h2{flex:1;font-size:clamp(20px,3vw,30px);font-weight:800;align-self:center}
+#livre .ib button{width:66px;height:66px}#livre .ib{font-size:13px}
+.lvBody{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+.canhoto .lvBody{grid-template-columns:auto minmax(0,1fr) auto}.canhoto .lvTools{order:3}.canhoto .lvColors{order:0}
+.lvTools,.lvColors{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:4px}
+.lvColors{display:grid;grid-template-columns:repeat(2,48px);align-content:start}
+.lvTools button,.lvColors button{flex:none}.lvTools button{width:64px;height:64px;min-height:0;padding:0;border-radius:18px;background:#fff;color:#1d2340;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.lvTools button svg{width:40px;height:40px}
+.lvTools button.on{background:#1d2340;color:#fff;outline:3px solid #fff}
+.lvTools .sz{height:44px}.lvTools .sz i{display:block;border-radius:50%;background:currentColor}
+.lvColors button{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.lvColors button.on{outline:4px solid #1d2340;outline-offset:2px}
+.lvStamps{display:flex;flex-direction:column;gap:6px}
+.lvWrap{position:relative;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.15);touch-action:none}
+.lvWrap canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#lvTmp{opacity:.45}
+@media (orientation:portrait){.lvBody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}.lvColors{display:flex;flex-wrap:wrap}.lvTools,.lvColors,.lvStamps{flex-direction:row}.canhoto .lvTools{order:0}.canhoto .lvColors{order:3}}
+#bgPick{position:fixed;inset:0;background:rgba(20,24,50,.6);z-index:10;display:flex;align-items:center;justify-content:center;padding:14px}
+#bgPick .box{background:var(--card);border-radius:24px;padding:18px;width:min(900px,100%);max-height:92vh;overflow:auto}
+#bgPick h3{font-size:26px;margin-bottom:10px}
+#bgPick .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+#bgPick .gr button{background:#fff;color:#1d2340;border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:2px;font-size:14px;min-height:0}
+#bgPick .gr svg{width:100%;height:auto}
+</style>
+<main id="livre" hidden>
+  <div class="lvTop">
+    <div class="ib"><button class="b-home" id="lvHome" aria-label="Início"><svg viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11L12 3l9 8h-3v9h-4.5v-6h-3v6H6v-9z"/></svg></button>Início</div>
+    <h2>Solte sua criatividade!</h2>
+    <div class="ib"><button class="b-back" id="lvUndo" aria-label="Desfazer"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>Desfazer</div>
+    <div class="ib"><button class="b-back" id="lvRedo" aria-label="Refazer"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>Refazer</div>
+    <div class="ib"><button class="b-print" id="lvBg" aria-label="Escolher fundo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.8" fill="#fff"/></svg></button>Fundo</div>
+    <div class="ib"><button class="b-re" id="lvClear" aria-label="Apagar tudo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>Limpar</div>
+    <div class="ib"><button class="b-go" id="lvSave" aria-label="Guardar desenho"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>Guardar</div>
+  </div>
+  <div class="lvBody">
+    <div class="lvTools" id="lvTools"></div>
+    <div class="lvWrap" id="lvWrap"><canvas id="lvPaper"></canvas><canvas id="lvPaint"></canvas><canvas id="lvTmp"></canvas><canvas id="lvLine"></canvas></div>
+    <div class="lvColors" id="lvColors"></div>
+  </div>
+</main>
+<div id="bgPick" hidden><div class="box"><h3>Escolha o fundo</h3><div class="gr" id="bgGrid"></div><h3 style="margin-top:16px">Ou pinte um desenho</h3><div class="gr" id="bgDraw"></div></div></div>
+
 <main id="lesson" hidden>
   <div class="top">
     <div class="ib"><button class="b-home" id="backBtn" aria-label="Início"><svg viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11L12 3l9 8h-3v9h-4.5v-6h-3v6H6v-9z"/></svg></button>Início</div>
     <h2 id="lTitle"></h2>
+    <div class="ib"><button class="b-snd mute" id="muteBtn" aria-label="Som ligado ou desligado"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l6 5V4L7 9z" fill="#fff"/><path class="w1" d="M16.5 8.5a5 5 0 010 7M19.5 5.5a9 9 0 010 13"/><path class="x1" d="M16 9l6 6M22 9l-6 6"/></svg></button><span class="muteLbl">Som</span></div>
     <div class="ib" id="printWrap"><button class="b-print" id="printBtn" aria-label="Folha pontilhada para imprimir"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2" fill="#fff" stroke="none"/><path d="M7 14h10v7H7z" fill="#5a3fc0"/><path d="M9 17h6M9 19h4" stroke="#fff" stroke-dasharray="1.2 1.6"/></svg></button>Folha</div>
     <div class="ib"><button class="b-pen" id="penBtn" aria-label="Desenhar na tela" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#fff" fill-opacity=".25"/><path d="M14 6l4 4"/></svg></button><span id="penLbl">Tela</span></div>
     
@@ -251,6 +302,10 @@ const girl={
  arms:P('M186 185 L142 245 M214 185 L258 245')+C(139,250,8)+C(261,250,8),
  legs:P('M180 300 V352 M220 300 V352')+E(170,358,14,7,F)+E(230,358,14,7,F)
 };
+/* peças fofas */
+const eyes=(x1,x2,y,r=8)=>C(x1,y,r,F)+C(x2,y,r,F)+C(x1+r*.3,y-r*.35,r*.3,W)+C(x2+r*.3,y-r*.35,r*.3,W);
+const smile=(x,y,w=12)=>P(`M${x-w} ${y} q${w} ${w*.8} ${w*2} 0`);
+const scallop=(cx,cy,r,n,b)=>{let d='';for(let i=0;i<=n;i++){const a=i/n*2*Math.PI,x=(cx+r*Math.cos(a)).toFixed(1),y=(cy+r*Math.sin(a)).toFixed(1);if(!i){d=`M${x} ${y}`;continue}const m=(i-.5)/n*2*Math.PI;d+=` Q${(cx+(r+b)*Math.cos(m)).toFixed(1)} ${(cy+(r+b)*Math.sin(m)).toFixed(1)} ${x} ${y}`}return d+'Z'};
 /* abecedário: letra bastão, um traço por passo */
 const PAUTA=P('M100 50 H300 M100 270 H300','stroke-dasharray="6 9" stroke-width="2" opacity=".45"');
 const DN='Uma linha em pé, de cima para baixo.',UP='Uma linha em pé, de baixo para cima.',TOP='Uma linha deitada lá em cima, da esquerda para a direita.',MID='Uma linha deitada no meio.',BOT='Uma linha deitada embaixo.';
@@ -390,8 +445,10 @@ const MODS=[
  {t:'Abecedário',s:'as letras, uma por uma, e o seu nome'},
  {t:'Números',s:'de 0 a 9, contando estrelinhas'},
  {t:'Letras minúsculas',s:'as letras pequenas, entre as linhas do caderno'},
- {t:'Letra cursiva',s:'a letra de mão, com as letras de mãos dadas'}];
-const MRANK=[0,1,2,3,4,5,6,7,10,8,9];
+ {t:'Letra cursiva',s:'a letra de mão, com as letras de mãos dadas'},
+ {t:'Bichinhos fofos',s:'ursinho, panda, coruja, pinguim e muito mais'},
+ {t:'Gostosuras e aventuras',s:'cupcake, frutinhas, foguete, robô e mais'}];
+const MRANK=[0,1,2,3,4,7,8,9,12,10,11,5,6];
 
 const L=[
 {m:0,t:'Como segurar o lápis',get tip(){return S.hand==='e'?'Para canhotos: incline a folha para a direita e segure o lápis um pouco mais longe da ponta, assim a mão não tampa o desenho. Lápis grosso ou triangular ajuda bastante.':'Lápis grosso ou triangular ajuda bastante. Um truque usado por terapeutas ocupacionais: giz de cera quebrado em pedacinhos faz a criança pegar em pinça naturalmente.'},get st(){return holdSteps()}},
@@ -613,7 +670,172 @@ const L=[
  [`Esse é o ${a[0]} minúsculo, o irmão pequeno do ${ABC[i][0]}! ${ABC[i][0]} de ${ABC[i][1]}.`,`<text x="200" y="388" style="font-size:30px">${ABC[i][2]} ${ABC[i][0]}${a[0]} de ${ABC[i][1]}</text>`]]})),
 ...CUR.map((a,i)=>({m:10,t:'Cursiva '+a[0],abc:1,code:'c-'+a[0],guideSvg:guideOf(a[1]),tip:'A letra cursiva costuma vir depois da letra de forma, lá pelos 6 ou 7 anos. Aqui ela pode experimentar sem pressa: o importante é seguir a bolinha verde e não tirar o lápis do papel.',st:[
  ...a[1].map((s,k)=>[(k===0?`Vamos fazer o ${a[0]} de letra cursiva! `:'')+s[1],(k===0?PAUTA2:'')+P(s[0],'stroke-width="9"')+startDot(s[0])]),
- [`Esse é o ${a[0]} cursivo! Na letra cursiva, as letras andam de mãos dadas. ${ABC[i][0]} de ${ABC[i][1]}.`,`<text x="200" y="388" style="font-size:30px">${ABC[i][2]} ${ABC[i][1]}</text>`]]}))
+ [`Esse é o ${a[0]} cursivo! Na letra cursiva, as letras andam de mãos dadas. ${ABC[i][0]} de ${ABC[i][1]}.`,`<text x="200" y="388" style="font-size:30px">${ABC[i][2]} ${ABC[i][1]}</text>`]]})),
+{m:11,t:'Ursinho',tip:'O ursinho é um círculo grande com dois círculos pequenos de orelha. Ótimo primeiro desenho do módulo.',st:[
+ ['A cabeça é um círculo bem grande.',C(200,210,100)],
+ ['Duas orelhas redondinhas em cima, uma de cada lado.',P('M118 153 A33 33 0 1 1 166 116 M234 116 A33 33 0 1 1 282 153')+C(132,122,13)+C(268,122,13)],
+ ['O focinho: um oval deitado, embaixo.',E(200,245,44,32)],
+ ['O nariz pintado e a boquinha.',E(200,232,14,10,F)+P('M200 242 v10 M200 252 q-10 9 -20 0 M200 252 q10 9 20 0')],
+ ['Olhos pintados com brilho.',eyes(160,240,192,9)],
+ ['Bochechas fofas e pronto!',cheeks(138,262,232)]]},
+{m:11,t:'Panda',tip:'As manchas dos olhos são ovais inclinados. Na hora de pintar, só preto e branco!',st:[
+ ['A cabeça é um círculo bem grande.',C(200,215,100)],
+ ['As orelhas, pintadas de preto.',P('M118 158 A33 33 0 1 1 166 121Z M234 121 A33 33 0 1 1 282 158Z',F)],
+ ['Manchas nos olhos: ovais inclinados, pintados.',E(160,205,24,32,F+' transform="rotate(35 160 205)"')+E(240,205,24,32,F+' transform="rotate(-35 240 205)"')],
+ ['Olhinhos brancos dentro das manchas.',C(165,200,9,W)+C(235,200,9,W)+C(167,201,4,F)+C(233,201,4,F)],
+ ['Narizinho e boca.',E(200,240,12,8,F)+P('M200 248 v8 M200 256 q-9 8 -18 0 M200 256 q9 8 18 0')],
+ ['Bochechas rosadas!',cheeks(138,262,252)]]},
+{m:11,t:'Coruja',tip:'Os olhos grandes são o charme da coruja. Pode deixar ela escolher a cor das penas.',st:[
+ ['O corpo: uma forma de ovo com duas pontinhas de orelha em cima.',P('M120 70 L150 110 Q200 95 250 110 L280 70 C320 140 320 300 270 340 Q200 370 130 340 C80 300 80 140 120 70Z')],
+ ['Dois olhos bem grandes.',C(160,165,38)+C(240,165,38)],
+ ['As bolinhas pintadas dentro, com brilho.',C(165,168,18,F)+C(235,168,18,F)+C(171,161,6,W)+C(241,161,6,W)],
+ ['O bico: um triângulo pequeno.',P('M188 202 H212 L200 224Z')],
+ ['As asas, uma de cada lado.',P('M112 210 Q90 265 132 305 M288 210 Q310 265 268 305')],
+ ['Peninhas na barriga: curvinhas.',P('M165 265 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 M175 295 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0','stroke-width="3"')],
+ ['O galho e os pezinhos. Uhu!',P('M60 362 H340 M172 350 v12 M186 350 v12 M214 350 v12 M228 350 v12')]]},
+{m:11,t:'Pinguim',tip:'O pinguim é um oval dentro de outro oval. A barriga fica branca e o resto preto ou azul escuro.',st:[
+ ['O corpo é um oval grande, em pé.',E(200,220,100,135)],
+ ['A barriga: outro oval por dentro, mais baixo.',E(200,250,65,95)],
+ ['Os olhos com brilho.',eyes(170,230,150,8)],
+ ['O bico: um triângulo pequeno.',P('M185 172 H215 L200 190Z')],
+ ['As asinhas, uma de cada lado.',P('M102 200 Q60 260 110 300 M298 200 Q340 260 290 300')],
+ ['Os pés e as bochechas!',E(165,358,25,10)+E(235,358,25,10)+cheeks(148,252,180)]]},
+{m:11,t:'Polvo',tip:'As perninhas do polvo são ondas. Se ficarem tortas, fica ainda mais engraçado!',st:[
+ ['A cabeça é uma meia bola, como um capacete.',P('M110 220 C100 90 300 90 290 220')],
+ ['As perninhas: ondas que sobem e descem.',P('M110 220 C110 300 140 330 150 300 C155 280 160 260 170 300 C180 340 195 330 200 300 C205 330 220 340 230 300 C240 260 245 280 250 300 C260 330 290 300 290 220')],
+ ['Os olhos com brilho.',eyes(170,230,185,8)],
+ ['Um sorriso e bochechas.',smile(200,208,12)+cheeks(148,252,208)],
+ ['Um lacinho na cabeça e bolhas na água!',P('M245 126 l-22 -14 v28Z M245 126 l22 -14 v28Z')+C(245,126,5,F)+C(320,120,9)+C(340,85,13)+C(70,150,8)]]},
+{m:11,t:'Joaninha',tip:'Joaninha é um círculo com bolinhas. Ótima para treinar bolinhas pintadas sem sair da linha.',st:[
+ ['O corpo é um círculo grande.',C(200,215,110)],
+ ['A cabeça: uma meia bola pintada em cima.',P('M150 126 A55 50 0 0 1 250 126 Q200 112 150 126Z',F)],
+ ['Uma linha no meio das costas.',P('M200 122 V325')],
+ ['Bolinhas pintadas nas costas.',C(150,190,16,F)+C(250,190,16,F)+C(140,258,14,F)+C(260,258,14,F)+C(172,302,11,F)+C(228,302,11,F)],
+ ['Olhinhos brancos e anteninhas.',C(182,104,6,W)+C(218,104,6,W)+P('M180 85 Q165 45 145 40 M220 85 Q235 45 255 40')+C(145,40,6,F)+C(255,40,6,F)],
+ ['As perninhas: três risquinhos de cada lado.',P('M92 190 h-20 M90 230 h-22 M95 270 h-20 M308 190 h20 M310 230 h22 M305 270 h20')]]},
+{m:11,t:'Tartaruga',tip:'O casco é uma meia bola. O desenho do casco pode ser do jeito que ela quiser.',st:[
+ ['O casco: uma meia bola grande.',P('M90 250 C90 130 310 130 310 250Z')],
+ ['O desenho do casco: um hexágono no meio e risquinhos.',P('M172 178 H228 L248 215 L228 248 H172 L152 215Z M172 178 L155 152 M228 178 L245 152 M152 215 H92 M248 215 H308','stroke-width="3"')],
+ ['A cabeça: um círculo do lado.',C(342,220,30)],
+ ['O rostinho: olho e sorriso.',C(350,212,5,F)+P('M336 230 q9 8 18 0')],
+ ['As patinhas e o rabinho.',P('M112 250 v30 h30 v-30 M250 250 v30 h30 v-30 M90 245 l-22 10 l20 2')]]},
+{m:11,t:'Sapinho',tip:'Os olhos do sapo ficam em cima da cabeça, como duas bolinhas. Verde é a cor clássica, mas rosa também vale!',st:[
+ ['O corpo é um oval largo e deitado.',E(200,240,120,85)],
+ ['Dois morrinhos em cima, para os olhos.',P('M105 188 A40 40 0 1 1 175 157 M225 157 A40 40 0 1 1 295 188')],
+ ['Os olhos dentro dos morrinhos.',eyes(140,260,150,15)],
+ ['Um sorrisão bem largo!',P('M140 255 Q200 300 260 255')],
+ ['Bochechas e as perninhas.',cheeks(125,275,250)+P('M110 302 q-20 30 10 40 h30 M290 302 q20 30 -10 40 h-30')]]},
+{m:11,t:'Baleia',tip:'A baleia é uma gota deitada com um rabo. O esguicho de água em cima é a parte preferida das crianças.',st:[
+ ['O corpo: uma gota grande e deitada.',P('M60 230 C60 140 260 120 310 200 C330 230 330 290 260 300 H110 C75 300 60 270 60 230Z')],
+ ['O rabo, como um coração aberto.',P('M310 205 C330 180 350 165 372 160 C360 185 360 205 368 228 C350 222 330 222 318 232')],
+ ['A barriga: uma curva embaixo.',P('M80 265 Q170 292 272 285','stroke-width="3"')],
+ ['O olho, o sorriso e a bochecha.',eyes(120,120,208,8)+P('M80 242 q15 12 30 2')+C(128,234,10,F+' opacity=".25" stroke="none"')],
+ ['O esguicho de água!',P('M150 125 q-5 -30 -25 -45 M150 125 V75 M150 125 q5 -30 25 -45')+C(120,72,5)+C(180,72,5)],
+ ['O mar com ondinhas.',P(wave(20,380,345,6,30))]]},
+{m:11,t:'Porquinho',tip:'O focinho com dois furinhos é o que faz virar porquinho. Rosa, claro!',st:[
+ ['A cabeça é um círculo grande.',C(200,210,105)],
+ ['As orelhas: triângulos dobradinhos.',P('M120 140 L105 80 L165 115 M280 140 L295 80 L235 115')],
+ ['O focinho: um oval deitado.',E(200,240,45,32)],
+ ['Os dois furinhos do nariz.',E(185,240,7,11,F)+E(215,240,7,11,F)],
+ ['Olhos com brilho.',eyes(160,240,190,8)],
+ ['Bochechas e um sorriso. Oinc!',cheeks(132,268,240)+smile(200,288,12)]]},
+{m:11,t:'Caracol',tip:'O caracol treina o caracol da aula de linhas! A casinha pode ter várias cores.',st:[
+ ['A casinha é um círculo grande.',C(220,200,85)],
+ ['Dentro, um caracol girando.',P(spiral(220,200,68,2.4))],
+ ['O corpo: uma linha comprida embaixo, com a cabeça levantada.',P('M60 300 C60 230 95 220 110 260 L130 285 H320 C350 285 350 300 320 300Z')],
+ ['As anteninhas com bolinhas.',P('M75 240 L60 190 M95 238 L100 188')+C(60,184,8,F)+C(100,182,8,F)],
+ ['Um sorrisinho. Bem devagarzinho!',smile(82,268,9)]]},
+{m:11,t:'Abelhinha',tip:'As listras são linhas grossas. Amarelo e preto, ou do jeito que ela quiser.',st:[
+ ['O corpo é um oval deitado.',E(200,220,110,80)],
+ ['Duas listras grossas.',P('M168 145 Q152 220 168 295 M218 142 Q202 220 218 298','stroke-width="16"')],
+ ['As asas: dois ovais em cima.',E(205,110,34,50,'transform="rotate(-20 205 110)"')+E(258,118,30,44,'transform="rotate(20 258 118)"')],
+ ['O rostinho do lado.',eyes(118,118,205,8)+P('M104 234 q12 10 24 0')],
+ ['O ferrão e as anteninhas. Zum zum!',P('M310 213 L342 222 L310 231 M110 160 Q95 120 80 114 M135 150 Q130 110 116 98')+C(80,112,5,F)+C(116,96,5,F)]]},
+{m:11,t:'Dinossauro',tip:'O pescoço comprido é uma curva só. Se sair torto, vira outro tipo de dinossauro!',st:[
+ ['O corpo com o pescoço comprido.',P('M95 300 C80 220 150 200 200 210 C232 216 250 200 255 160 C258 110 282 80 316 85 C352 90 356 132 330 146 C310 156 290 152 286 176 C280 230 300 280 270 300Z')],
+ ['O rabo, saindo de trás.',P('M95 300 C62 300 32 282 25 255 C50 270 72 276 98 270')],
+ ['As pernas: retângulos.',P('M120 300 v40 h30 v-40 M225 300 v40 h30 v-40')],
+ ['Os espinhos nas costas: triângulos pequenos.',P('M118 216 l12 -20 l12 18 M150 208 l12 -20 l12 18 M184 208 l12 -20 l12 18')],
+ ['O olho e o sorriso. Rawr!',eyes(318,318,110,6)+P('M334 128 q-10 9 -20 2')+C(304,130,8,F+' opacity=".25" stroke="none"')]]},
+{m:11,t:'Ovelhinha',tip:'A lã é uma nuvem. Dá para fazer a lã com o caracol da aula de linhas, se ela quiser caprichar.',st:[
+ ['A lã: uma nuvem grande.',P('M110 220 a30 30 0 0 1 30 -55 a35 35 0 0 1 60 -15 a35 35 0 0 1 60 10 a30 30 0 0 1 35 50 a30 30 0 0 1 -15 55 a35 35 0 0 1 -55 20 a35 35 0 0 1 -60 -5 a30 30 0 0 1 -55 -60Z')],
+ ['A cabeça: um oval em pé, do lado.',E(82,215,32,42)],
+ ['As orelhinhas.',P('M56 195 l-24 -6 l18 16 M108 195 l22 -8 l-14 18')],
+ ['O rostinho.',eyes(71,93,212,5)+P('M75 234 q7 6 14 0')],
+ ['As perninhas. Méé!',P('M160 305 v35 M190 310 v32 M240 310 v32 M270 300 v38')]]},
+{m:11,t:'Leãozinho',tip:'A juba é uma nuvem em volta da cabeça. Laranja e amarelo ficam lindos.',st:[
+ ['A juba: uma nuvem redonda bem grande.',P(scallop(200,205,112,14,26))],
+ ['O rosto: um círculo dentro da juba.',C(200,205,72)],
+ ['Os olhos com brilho.',eyes(172,228,190,8)],
+ ['O nariz e a boca.',P('M188 214 H212 L200 228Z',F)+P('M200 228 v8 M200 236 q-10 8 -18 0 M200 236 q10 8 18 0')],
+ ['Bochechas e pintinhas de bigode. Roar!',cheeks(160,240,228)+C(178,232,2.5,F)+C(170,240,2.5,F)+C(222,232,2.5,F)+C(230,240,2.5,F)]]},
+{m:12,t:'Cupcake',tip:'O cupcake é um trapézio com uma nuvem em cima. Na hora de pintar, cada parte de uma cor.',st:[
+ ['A forminha: um trapézio de ponta-cabeça.',P('M120 232 L145 350 H255 L280 232Z')],
+ ['Listrinhas na forminha.',P('M152 232 L166 350 M182 232 L189 350 M218 232 L211 350 M248 232 L234 350','stroke-width="3"')],
+ ['A cobertura: uma nuvem fofinha em cima.',P('M110 232 C80 220 95 170 135 175 C130 130 190 115 205 150 C220 110 290 130 270 175 C310 175 320 225 290 232Z')],
+ ['A cereja lá no alto.',C(205,112,16)+P('M205 96 q5 -20 20 -25')],
+ ['Granulado e um rostinho na forminha.',P('M150 200 l6 -4 M185 180 l2 7 M240 195 l-6 -3 M262 210 l5 4 M130 212 l6 3','stroke-width="3"')+eyes(182,218,280,6)+smile(200,296,8)]]},
+{m:12,t:'Melancia',tip:'A fatia é uma meia lua. Verde por fora, vermelho por dentro e sementes pretas.',st:[
+ ['A fatia: uma meia lua grande.',P('M60 160 A140 140 0 0 0 340 160Z')],
+ ['A casca: outra curva por dentro.',P('M80 160 A120 120 0 0 0 320 160')],
+ ['As sementes: gotinhas pintadas.',E(130,190,5,8,F)+E(270,190,5,8,F)+E(160,240,5,8,F)+E(240,240,5,8,F)+E(200,262,5,8,F)],
+ ['Um rostinho feliz!',eyes(175,225,195,7)+smile(200,215,10)+cheeks(150,250,212)]]},
+{m:12,t:'Morango',tip:'As sementinhas são risquinhos pequenos. Treina a mão com traços curtos.',st:[
+ ['O morango: um coração gordinho de ponta-cabeça.',P('M200 340 C110 300 100 160 140 140 C170 125 230 125 260 140 C300 160 290 300 200 340Z')],
+ ['As folhinhas em cima, em zigue-zague.',P('M140 140 L160 105 L180 130 L200 95 L220 130 L240 105 L260 140')],
+ ['O cabinho.',P('M200 95 V68')],
+ ['As sementinhas: risquinhos.',P('M162 178 v7 M240 178 v7 M150 232 v7 M252 232 v7 M178 292 v7 M222 292 v7 M200 318 v6','stroke-width="3"')],
+ ['O rostinho!',eyes(178,222,220,7)+smile(200,240,10)+cheeks(158,242,238)]]},
+{m:12,t:'Maçã',tip:'A maçã tem um "vale" em cima, onde sai o cabinho. Vermelha, verde ou amarela!',st:[
+ ['A maçã: uma bola com um valezinho em cima.',P('M200 120 C150 85 80 110 85 200 C90 290 150 340 200 315 C250 340 310 290 315 200 C320 110 250 85 200 120Z')],
+ ['O cabinho.',P('M200 120 Q195 90 210 65')],
+ ['A folha.',P('M206 90 Q240 55 272 75 Q240 105 206 90Z')],
+ ['Um brilho do lado.',P('M118 172 q5 -25 25 -35','stroke-width="5"')],
+ ['O rostinho fofo!',eyes(170,230,210,8)+smile(200,235,12)+cheeks(145,255,232)]]},
+{m:12,t:'Pirulito',tip:'O pirulito treina o caracol da aula de linhas. Cada volta pode ser de uma cor.',st:[
+ ['Um círculo grande.',C(200,160,95)],
+ ['Dentro, um caracol girando.',P(spiral(200,160,80,3))],
+ ['O palito: um retângulo comprido.',P('M190 255 V375 H210 V255')],
+ ['Um laço no palito.',P('M200 278 l-30 -15 v30Z M200 278 l30 -15 v30Z')+C(200,278,5,F)]]},
+{m:12,t:'Balão',tip:'O balão é uma gota de ponta-cabeça. A cordinha pode ser bem enrolada.',st:[
+ ['O balão: uma gota de ponta-cabeça.',P('M200 60 C120 60 110 170 160 230 C180 255 195 265 200 268 C205 265 220 255 240 230 C290 170 280 60 200 60Z')],
+ ['O nozinho embaixo.',P('M192 282 L200 268 L208 282Z')],
+ ['A cordinha, bem enroladinha.',P('M200 282 C180 310 220 330 200 370')],
+ ['Um brilho e um rostinho!',P('M150 120 q5 -25 25 -35','stroke-width="5"')+eyes(180,220,160,7)+smile(200,180,9)]]},
+{m:12,t:'Foguete',tip:'O foguete é um retângulo com ponta. O fogo embaixo pode ser laranja e amarelo.',st:[
+ ['O corpo do foguete, com a ponta em cima.',P('M200 40 C250 80 260 160 250 280 H150 C140 160 150 80 200 40Z')],
+ ['A janela redonda.',C(200,150,28)+C(200,150,18)],
+ ['As asas, uma de cada lado.',P('M150 230 L105 300 L152 282 M250 230 L295 300 L248 282')],
+ ['O fogo saindo embaixo.',P('M165 282 C170 320 185 330 200 362 C215 330 230 320 235 282 M185 282 C188 305 195 315 200 330 C205 315 212 305 215 282')],
+ ['Estrelas no céu. 3, 2, 1... já!',sp(80,80,14)+sp(330,110,12)+sp(70,300,10)+sp(340,330,12)]]},
+{m:12,t:'Árvore',tip:'A copa da árvore é uma nuvem grande. Pode ter maçãs, flores ou passarinhos.',st:[
+ ['O tronco: duas linhas em pé.',P('M180 372 V250 M220 372 V250')],
+ ['A copa: uma nuvem bem grande em cima.',P(scallop(200,165,90,11,30))],
+ ['Frutinhas na árvore.',C(160,145,10)+C(235,130,10)+C(205,195,10)+C(255,185,10)+C(150,200,10)],
+ ['O chão com graminha.',P('M60 372 H340 '+tufts(90).replace(/350/g,'372')+tufts(310).replace(/350/g,'372'))]]},
+{m:12,t:'Cogumelo',tip:'O chapéu do cogumelo é uma meia bola com bolinhas. Vermelho com bolinhas brancas é o mais famoso.',st:[
+ ['O chapéu: uma meia bola grande.',P('M80 220 C80 100 320 100 320 220Z')],
+ ['O pé: uma forma gordinha embaixo.',P('M150 220 C145 280 140 340 160 350 H240 C260 340 255 280 250 220')],
+ ['Bolinhas no chapéu.',C(140,178,16)+C(205,142,20)+C(266,182,15)],
+ ['Um rostinho no pé!',eyes(180,220,280,6)+smile(200,298,8)+cheeks(165,235,296)]]},
+{m:12,t:'Barquinho',tip:'O barco é um trapézio com triângulos de vela. O mar de ondinhas treina a aula de linhas.',st:[
+ ['O casco: um trapézio de ponta-cabeça.',P('M70 260 H330 L290 320 H110Z')],
+ ['O mastro: uma linha em pé.',P('M200 260 V70')],
+ ['As velas: dois triângulos.',P('M206 78 L300 240 H206Z M194 102 L120 240 H194Z')],
+ ['A bandeirinha lá em cima.',P('M200 70 L230 80 L200 90')],
+ ['O mar com ondinhas.',P(wave(30,370,342,7,34))]]},
+{m:12,t:'Robô',tip:'O robô é todo feito de retângulos e círculos. Ótimo para mostrar que formas viram qualquer coisa.',st:[
+ ['A cabeça: um retângulo com cantos redondos.',R(130,90,140,110,'rx="18"')],
+ ['A antena com uma bolinha.',P('M200 90 V58')+C(200,50,9)],
+ ['Olhos redondos e uma boca de dentinhos.',C(170,140,15)+C(230,140,15)+C(170,140,6,F)+C(230,140,6,F)+R(175,168,50,16,'rx="8"')+P('M188 168 v16 M200 168 v16 M212 168 v16','stroke-width="3"')],
+ ['O corpo: outro retângulo, com um pescocinho.',P('M186 200 V216 M214 200 V216')+R(120,216,160,120,'rx="16"')],
+ ['Botões e um coração no peito.',C(165,250,9)+C(200,250,9)+C(235,250,9)+P('M200 312 c-8 -14 -28 -6 -16 10 l16 13 l16 -13 c12 -16 -8 -24 -16 -10Z')],
+ ['Braços, pernas e pés. Bip bop!',P('M120 240 Q85 260 95 300 M280 240 Q315 260 305 300 M165 336 v30 M235 336 v30')+C(95,306,9)+C(305,306,9)+R(145,366,40,14,'rx="6"')+R(215,366,40,14,'rx="6"')]]},
+{m:12,t:'Lua dorminhoca',tip:'A lua minguante é um círculo mordido. Ótimo desenho para fazer antes de dormir.',st:[
+ ['A lua: uma curva grande e outra por dentro.',P('M250 70 A140 140 0 1 0 330 300 A125 125 0 1 1 250 70Z')],
+ ['O olhinho fechado, dormindo.',P('M140 175 q15 12 30 0 M145 182 l-5 7 M155 186 v8 M165 182 l5 7')],
+ ['Um sorriso de quem está sonhando.',smile(165,225,10)+C(132,212,10,F+' opacity=".25" stroke="none"')],
+ ['Estrelinhas e os zzz!',sp(300,170,12)+sp(340,230,9)+sp(70,330,10)+`<text x="320" y="110" style="font-size:30px">z</text><text x="345" y="80" style="font-size:24px">z</text>`]]},
 ];
 const ORDER=[...L.keys()].sort((a,b)=>MRANK[L[a].m]-MRANK[L[b].m]||a-b);
 const num=i=>ORDER.indexOf(i)+1;
@@ -652,7 +874,9 @@ function animate(g){
 }
 
 /* início */
-function home(){
+function muteUI(){document.body.classList.toggle('muted',!S.voice);for(const x of document.querySelectorAll('.muteLbl'))x.textContent=S.voice?'Som':'Mudo'}
+function toggleMute(){S.voice=!S.voice;save();muteUI();if(S.voice)speak('Som ligado!');else try{speechSynthesis.cancel()}catch(e){}}
+function home(){$('livre').hidden=true;
  $('lesson').hidden=true;$('sheet').hidden=true;$('home').hidden=false;try{speechSynthesis.cancel()}catch(e){}
  const n=nextIdx();
  $('hi').textContent=nm()?`Vamos desenhar, ${nm()}!`:'Vamos desenhar!';
@@ -665,12 +889,12 @@ let cur={i:0,s:0};
 function lessonCls(){const l=$('lesson');l.classList.toggle('tela',!!S.tela);l.classList.toggle('dest',S.hand!=='e');$('penBtn').setAttribute('aria-pressed',!!S.tela);$('penLbl').textContent=S.tela?'Na tela':'Tela'}
 const G=()=>L[cur.i].guideSvg?`<g class="guide">${L[cur.i].guideSvg}</g>`:'';
 function open(i){
- cur={i,s:0};$('home').hidden=true;$('sheet').hidden=true;$('lesson').hidden=false;lessonCls();inkClear();$('printWrap').style.display=L[i].code?'':'none';$('lTitle').textContent=`Aula ${num(i)}: ${L[i].t}`;$('tip').textContent=L[i].tip;$('tip').parentElement.open=false;window.scrollTo(0,0);
+ cur={i,s:0};$('home').hidden=true;$('livre').hidden=true;$('sheet').hidden=true;$('lesson').hidden=false;lessonCls();inkClear();$('printWrap').style.display=L[i].code?'':'none';$('lTitle').textContent=`Aula ${num(i)}: ${L[i].t}`;$('tip').textContent=L[i].tip;$('tip').parentElement.open=false;window.scrollTo(0,0);
  $('side').hidden=false;$('donebox').hidden=true;$('playov').hidden=false;
  $('art').innerHTML=G()+`<g class="done" opacity=".12">${L[i].st.map(x=>x[1]).join('')}</g>`;
  const intro=(nm()?`Vamos lá, ${nm()}! `:'')+(L[i].abc?'Pegue o lápis e o papel. ':'Pegue o lápis e o papel. ')+'Toque no botão verde para começar!';$('say').textContent=intro;speak(intro);
  $('stepNo').textContent=`${L[i].st.length} passos`;$('dots').innerHTML='';
- for(const b of['prevBtn','againBtn','restartBtn','nextBtn'])$(b).disabled=true;
+ for(const b of['prevBtn','againBtn','restartBtn','nextBtn'])$(b).disabled=true;$('nextBtn').innerHTML=ARROW;$('nextLbl').textContent='Próximo';
 }
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5l7 7-7 7M17 12H4"/></svg>';
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg>';
@@ -709,7 +933,7 @@ function fillVoices(){const pt=rankV(voices.filter(v=>/^pt/i.test(v.lang))),cur=
 $('cfgBtn').onclick=()=>{loadV();$('cfgName').value=S.name||'';$('cfgRate').value=S.rate||.95;$('cfgOn').checked=!!S.voice;$('cfgHand').value=S.hand==='e'?'e':'d';$('cfgTela').checked=!!S.tela;fillVoices();$('cfg').hidden=false;$('cfgName').focus()};
 const cfgRead=()=>{S.name=$('cfgName').value.trim().slice(0,20);S.rate=+$('cfgRate').value;S.voice=$('cfgOn').checked;S.hand=$('cfgHand').value;S.tela=$('cfgTela').checked;if($('cfgVoice').value&&voices.some(v=>v.name===$('cfgVoice').value))S.voiceName=$('cfgVoice').value;save()};
 $('cfgTest').onclick=()=>{cfgRead();const was=S.voice;S.voice=true;speak(`Oi${nm()?', '+nm():''}! Vamos desenhar juntos?`);S.voice=was};
-$('cfgOk').onclick=()=>{cfgRead();$('cfg').hidden=true;home()};
+$('cfgOk').onclick=()=>{cfgRead();muteUI();$('cfg').hidden=true;home()};
 $('cfg').onclick=e=>{if(e.target.id==='cfg'){cfgRead();$('cfg').hidden=true;home()}};
 document.addEventListener('keydown',e=>{if($('lesson').hidden)return;if(e.key==='ArrowRight')$('nextBtn').click();if(e.key==='ArrowLeft')$('prevBtn').click()});
 
@@ -732,7 +956,7 @@ $('saveBtn').onclick=()=>{try{const c=document.createElement('canvas');c.width=i
 
 /* folha pontilhada para imprimir */
 function sheet(code){
- $('home').hidden=true;$('lesson').hidden=true;$('sheet').hidden=false;window.scrollTo(0,0);try{speechSynthesis.cancel()}catch(e){}
+ $('home').hidden=true;$('livre').hidden=true;$('lesson').hidden=true;$('sheet').hidden=false;window.scrollTo(0,0);try{speechSynthesis.cancel()}catch(e){}
  const isName=code==='nome',chars=isName?[...nm().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()].filter(c=>LET[c]):[code];
  const low=/^[a-z]$|^c-/.test(code),title=isName?(nm()?'Meu nome: '+nm():'Meu nome'):(/\d/.test(code)?'Número '+code:code.startsWith('c-')?'Letra cursiva '+code.slice(2):(low?'Letra minúscula ':'Letra ')+code);
  const MT=low?{t:40,h:290,ln:[[40,1],[140,0],[240,1],[330,0]]}:{t:50,h:220,ln:[[50,1],[270,1]]};
@@ -761,9 +985,97 @@ $('sheetHome').onclick=()=>history.length>1?history.back():(location.hash='inici
 $('sheetPrint').onclick=()=>{try{window.print()}catch(e){}};
 $('printBtn').onclick=()=>{location.hash='folha-'+L[cur.i].code};
 
-function route(){const m=location.hash.match(/^#licao-(\d+)$/),f=location.hash.match(/^#folha-([A-Za-z0-9]|c-[a-z]|nome)$/);if(m&&L[m[1]-1])open(m[1]-1);else if(f)sheet(f[1]);else home()}
+/* modo livre */
+const LV={tool:'lapis',color:'#2b2b2b',size:1,stamp:0,undo:[],redo:[],w:0,h:0,hue:0,bg:'branco',draw:-1,pen:false,cur:null};
+const lvC=id=>$(id),lvPaper=$('lvPaper'),lvPaint=$('lvPaint'),lvTmp=$('lvTmp'),lvLine=$('lvLine');
+const pctx=lvPaint.getContext('2d',{willReadFrequently:true}),tctx=lvTmp.getContext('2d'),gctx=lvPaper.getContext('2d'),lctx=lvLine.getContext('2d');
+const LVCOL=['#1d1d1d','#ffffff','#8a8a8a','#ff3b30','#ff7a1a','#ffd21f','#a3e635','#22a84a','#14b8a6','#38bdf8','#2f6fe4','#9b5de5','#ff6fb5','#f9a8d4','#8b5a2b','#fcd5b5'];
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const TOOLS=[
+ ['lapis','Lápis',ic('<path d="M4 20l1.5-5L16 4.5l3.5 3.5L9 18.5z"/><path d="M14 6.5l3.5 3.5"/>')],
+ ['pincel','Pincel',ic('<path d="M14 4l6 6-7 7-6-6z" fill="currentColor" fill-opacity=".2"/><path d="M7 11c-3 0-4 3-4 5 0 2-1 3-1 3 3 1 7 0 8-3"/>')],
+ ['giz','Giz de cera',ic('<path d="M7 21l-3-3 11-11 3 3z"/><path d="M15 7l2-4 4 4-4 2" fill="currentColor"/><path d="M9 15l2 2M11 13l2 2" />')],
+ ['arco','Arco-íris',`<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M3 18a9 9 0 0118 0" stroke="#ff3b30"/><path d="M6 18a6 6 0 0112 0" stroke="#ffd21f"/><path d="M9 18a3 3 0 016 0" stroke="#2f6fe4"/></svg>`],
+ ['balde','Balde de tinta',ic('<path d="M5 9l7-6 7 7-7 7z"/><path d="M5 9l7 7"/><path d="M20 15c0 2-1 3-2 3s-2-1-2-3 2-4 2-4 2 2 2 4z" fill="currentColor"/>')],
+ ['carimbo','Carimbos',ic('<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z" fill="currentColor" fill-opacity=".3"/>')],
+ ['borracha','Borracha',ic('<path d="M16 3l5 5-11 11H5l-2-2z"/><path d="M10 9l5 5M9 21h12"/>')]];
+const STAMPS=[
+ ['estrela',(()=>{let d='';for(let i=0;i<10;i++){const g=-Math.PI/2+i*Math.PI/5,q=i%2?22:50;d+=(d?'L':'M')+(q*Math.cos(g)).toFixed(1)+' '+(q*Math.sin(g)).toFixed(1)}return d+'Z'})()],
+ ['coração','M0 42 C-70 0 -50 -55 0 -22 C50 -55 70 0 0 42Z'],
+ ['flor',(()=>{let d='';for(let i=0;i<5;i++){const g=i/5*2*Math.PI,x=30*Math.cos(g),y=30*Math.sin(g);d+=`M${(x+20).toFixed(1)} ${y.toFixed(1)} a20 20 0 1 0 -40 0 a20 20 0 1 0 40 0 `}return d+'M14 0 a14 14 0 1 0 -28 0 a14 14 0 1 0 28 0'})()],
+ ['bolinha','M45 0 A45 45 0 1 0 -45 0 A45 45 0 1 0 45 0Z'],
+ ['nuvem','M-45 20 a20 20 0 0 1 8 -34 a26 26 0 0 1 44 -8 a22 22 0 0 1 32 20 a17 17 0 0 1 6 22Z']];
+function lvTools(){
+ $('lvTools').innerHTML=TOOLS.map(t=>`<button data-t="${t[0]}" aria-label="${t[1]}" class="${LV.tool===t[0]?'on':''}">${t[2]}</button>`).join('')+
+  (LV.tool==='carimbo'?`<div class="lvStamps">${STAMPS.map((st,k)=>`<button data-st="${k}" aria-label="${st[0]}" class="${LV.stamp===k?'on':''}"><svg viewBox="-60 -60 120 120"><path d="${st[1]}" fill="currentColor" fill-rule="evenodd"/></svg></button>`).join('')}</div>`:'')+
+  [0,1,2].map(k=>`<button class="sz ${LV.size===k?'on':''}" data-sz="${k}" aria-label="Tamanho ${['pequeno','médio','grande'][k]}"><i style="width:${[8,16,26][k]}px;height:${[8,16,26][k]}px"></i></button>`).join('');
+}
+function lvColors(){$('lvColors').innerHTML=LVCOL.map(c=>`<button data-c="${c}" class="${LV.color===c?'on':''}" style="background:${c}" aria-label="Cor"></button>`).join('')}
+$('lvTools').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t)LV.tool=b.dataset.t;if(b.dataset.st)LV.stamp=+b.dataset.st;if(b.dataset.sz)LV.size=+b.dataset.sz;lvTools()};
+$('lvColors').onclick=e=>{const b=e.target.closest('button');if(!b)return;LV.color=b.dataset.c;if(LV.tool==='borracha')LV.tool='lapis';lvColors();lvTools()};
+function lvSetup(){
+ const r=$('lvWrap').getBoundingClientRect(),d=devicePixelRatio||1;let w=Math.round(r.width*d),h=Math.round(r.height*d);const k=Math.min(1,1500/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+ if(LV.w&&Math.abs(w/h-LV.w/LV.h)<.05)return;
+ const keep=LV.w?(()=>{const c=document.createElement('canvas');c.width=LV.w;c.height=LV.h;c.getContext('2d').drawImage(lvPaint,0,0);return c})():null;
+ for(const c of[lvPaper,lvPaint,lvTmp,lvLine]){c.width=w;c.height=h}LV.w=w;LV.h=h;
+ if(keep){const k2=Math.min(w/keep.width,h/keep.height);pctx.drawImage(keep,(w-keep.width*k2)/2,(h-keep.height*k2)/2,keep.width*k2,keep.height*k2)}LV.undo=[];LV.redo=[];
+ lvDrawBg();
+}
+function lvMap(e){const r=lvPaint.getBoundingClientRect(),s=Math.min(r.width/LV.w,r.height/LV.h),ox=r.left+(r.width-LV.w*s)/2,oy=r.top+(r.height-LV.h*s)/2;return{x:(e.clientX-ox)/s,y:(e.clientY-oy)/s,p:e.pointerType==='pen'?(e.pressure||.5):.5,pen:e.pointerType==='pen'}}
+const unit=()=>Math.max(LV.w,LV.h)/1000;
+function lvW(p){const base=[5,12,26][LV.size]*unit();if(LV.tool==='pincel')return base*2.4;if(LV.tool==='borracha')return base*2.2;if(LV.tool==='giz')return base*1.6;return p.pen?base*(.35+p.p*1.3):base}
+function lvDrawBg(){
+ const w=LV.w,h=LV.h,u=unit();gctx.fillStyle='#fffdf7';gctx.fillRect(0,0,w,h);lctx.clearRect(0,0,w,h);
+ if(LV.bg==='caderno'){gctx.strokeStyle='#b9d3f2';gctx.lineWidth=2*u;for(let y=60*u;y<h;y+=56*u){gctx.beginPath();gctx.moveTo(0,y);gctx.lineTo(w,y);gctx.stroke()}gctx.strokeStyle='#f3a5a5';gctx.beginPath();gctx.moveTo(70*u,0);gctx.lineTo(70*u,h);gctx.stroke()}
+ if(LV.bg==='quadri'){gctx.strokeStyle='#cfe0f5';gctx.lineWidth=1.5*u;for(let y=0;y<h;y+=40*u){gctx.beginPath();gctx.moveTo(0,y);gctx.lineTo(w,y);gctx.stroke()}for(let x=0;x<w;x+=40*u){gctx.beginPath();gctx.moveTo(x,0);gctx.lineTo(x,h);gctx.stroke()}}
+ if(LV.bg==='pauta'){gctx.lineWidth=2*u;for(let y=70*u;y+170*u<h;y+=200*u){for(const[k,c]of[[0,'#b0b0b0'],[60,'#dddddd'],[120,'#b0b0b0'],[170,'#eeeeee']]){gctx.strokeStyle=c;gctx.setLineDash([12*u,10*u]);gctx.beginPath();gctx.moveTo(0,y+k*u);gctx.lineTo(w,y+k*u);gctx.stroke()}}gctx.setLineDash([])}
+ if(LV.bg==='desenho'&&LV.draw>=0){const l=L[LV.draw],sv=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" color="#2b2b2b"><style>text{font:700 19px sans-serif;text-anchor:middle;fill:#2b2b2b}</style>${l.st.map(x=>x[1]).join('').replace(/currentColor/g,'#2b2b2b')}</svg>`;const im=new Image();im.onload=()=>{const sz=Math.min(w,h)*.96;lctx.clearRect(0,0,w,h);lctx.drawImage(im,(w-sz)/2,(h-sz)/2,sz,sz)};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv)}
+}
+function lvPush(){try{LV.undo.push(pctx.getImageData(0,0,LV.w,LV.h));if(LV.undo.length>10)LV.undo.shift();LV.redo=[]}catch(e){}}
+function lvStore(){clearTimeout(LV.st);LV.st=setTimeout(()=>{try{localStorage.setItem('desenhar-livre',JSON.stringify({img:lvPaint.toDataURL('image/png'),bg:LV.bg,draw:LV.draw}))}catch(e){}},600)}
+function lvLoad(){try{const o=JSON.parse(localStorage.getItem('desenhar-livre')||'null');if(!o)return;LV.bg=o.bg||'branco';LV.draw=o.draw??-1;lvDrawBg();if(o.img){const im=new Image();im.onload=()=>pctx.drawImage(im,0,0,LV.w,LV.h);im.src=o.img}}catch(e){}}
+function lvSeg(ctx,a,b,w,col){ctx.strokeStyle=col;ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+function lvCrayon(a,b,w){const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy),n=Math.max(1,dist/(w*.25));pctx.fillStyle=LV.color;for(let i=0;i<=n;i++){const x=a.x+dx*i/n,y=a.y+dy*i/n;for(let k=0;k<w*.9;k++){const r=Math.random()*w/2,g=Math.random()*6.283;pctx.globalAlpha=.35+Math.random()*.5;const s=Math.max(1,unit()*1.6);pctx.fillRect(x+r*Math.cos(g),y+r*Math.sin(g),s,s)}}pctx.globalAlpha=1}
+function lvStroke(a,b){const w=lvW(b);
+ if(LV.tool==='borracha'){pctx.globalCompositeOperation='destination-out';lvSeg(pctx,a,b,w,'#000');pctx.globalCompositeOperation='source-over'}
+ else if(LV.tool==='pincel')lvSeg(tctx,a,b,w,LV.color);
+ else if(LV.tool==='giz')lvCrayon(a,b,w);
+ else if(LV.tool==='arco'){LV.hue=(LV.hue+3)%360;lvSeg(pctx,a,b,w*1.4,`hsl(${LV.hue} 90% 55%)`)}
+ else lvSeg(pctx,a,b,w,LV.color)}
+function lvStampAt(p){const s=[.45,.9,1.7][LV.size]*unit();pctx.save();pctx.translate(p.x,p.y);pctx.scale(s,s);pctx.fillStyle=LV.tool==='carimbo'?LV.color:'#000';pctx.fill(new Path2D(STAMPS[LV.stamp][1]),'evenodd');pctx.restore()}
+function lvFill(p){
+ const w=LV.w,h=LV.h,x0=Math.floor(p.x),y0=Math.floor(p.y);if(x0<0||y0<0||x0>=w||y0>=h)return;
+ const c=document.createElement('canvas');c.width=w;c.height=h;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(lvPaint,0,0);cx.drawImage(lvLine,0,0);
+ const src=cx.getImageData(0,0,w,h).data,i0=(y0*w+x0)*4,R=src[i0],G=src[i0+1],B=src[i0+2],tol=90;
+ const m=new Uint8Array(w*h),st=[x0+y0*w];const same=i=>{const j=i*4;return Math.abs(src[j]-R)+Math.abs(src[j+1]-G)+Math.abs(src[j+2]-B)<=tol};
+ while(st.length){let i=st.pop();let x=i%w,y=(i-x)/w;while(x>0&&!m[i-1]&&same(i-1)){i--;x--}let up=false,dn=false;for(;x<w&&!m[i]&&same(i);x++,i++){m[i]=1;if(y>0){const u=i-w;if(!m[u]&&same(u)){if(!up){st.push(u);up=true}}else up=false}if(y<h-1){const d=i+w;if(!m[d]&&same(d)){if(!dn){st.push(d);dn=true}}else dn=false}}}
+ const out=pctx.getImageData(0,0,w,h),o=out.data,col=LV.color,rr=parseInt(col.slice(1,3),16),gg=parseInt(col.slice(3,5),16),bb=parseInt(col.slice(5,7),16);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(m[i]||(x>0&&m[i-1])||(x<w-1&&m[i+1])||(y>0&&m[i-w])||(y<h-1&&m[i+w])){const j=i*4;o[j]=rr;o[j+1]=gg;o[j+2]=bb;o[j+3]=255}}
+ pctx.putImageData(out,0,0);
+}
+const lvWrap=$('lvWrap');
+lvWrap.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')LV.pen=true;if(LV.pen&&e.pointerType==='touch')return;e.preventDefault();try{lvWrap.setPointerCapture(e.pointerId)}catch(x){}const p=lvMap(e);lvPush();
+ if(LV.tool==='balde'){lvFill(p);lvStore();return}if(LV.tool==='carimbo'){lvStampAt(p);lvStore();return}
+ LV.cur={id:e.pointerId,p};lvStroke(p,p)});
+lvWrap.addEventListener('pointermove',e=>{if(!LV.cur||e.pointerId!==LV.cur.id)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const ev of evs.length?evs:[e]){const p=lvMap(ev);lvStroke(LV.cur.p,p);LV.cur.p=p}});
+const lvEnd=e=>{if(!LV.cur||e.pointerId!==LV.cur.id)return;LV.cur=null;if(LV.tool==='pincel'){pctx.globalAlpha=.45;pctx.drawImage(lvTmp,0,0);pctx.globalAlpha=1;tctx.clearRect(0,0,LV.w,LV.h)}lvStore()};
+lvWrap.addEventListener('pointerup',lvEnd);lvWrap.addEventListener('pointercancel',lvEnd);
+$('lvUndo').onclick=()=>{if(!LV.undo.length)return;LV.redo.push(pctx.getImageData(0,0,LV.w,LV.h));pctx.putImageData(LV.undo.pop(),0,0);lvStore()};
+$('lvRedo').onclick=()=>{if(!LV.redo.length)return;LV.undo.push(pctx.getImageData(0,0,LV.w,LV.h));pctx.putImageData(LV.redo.pop(),0,0);lvStore()};
+$('lvClear').onclick=()=>{lvPush();pctx.clearRect(0,0,LV.w,LV.h);lvStore();speak('Folha limpinha!')};
+$('lvHome').onclick=()=>{location.hash='inicio'};
+$('lvSave').onclick=()=>{try{const c=document.createElement('canvas');c.width=LV.w;c.height=LV.h;const x=c.getContext('2d');x.drawImage(lvPaper,0,0);x.drawImage(lvPaint,0,0);x.drawImage(lvLine,0,0);const a=document.createElement('a');a.href=c.toDataURL('image/png');const dt=new Date();a.download=`arte-${(nm()||'minha').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-')}-${dt.getFullYear()}-${dt.getMonth()+1}-${dt.getDate()}-${dt.getHours()}${dt.getMinutes()}.png`;document.body.append(a);a.click();a.remove();speak('Desenho guardado!')}catch(e){}};
+const BGS=[['branco','Folha branca',''],['caderno','Caderno','<path d="M0 25H120M0 50H120M0 75H120" stroke="#b9d3f2" stroke-width="3"/><path d="M18 0V100" stroke="#f3a5a5" stroke-width="3"/>'],['pauta','Linhas de letra','<path d="M0 25H120M0 65H120" stroke="#b0b0b0" stroke-width="3" stroke-dasharray="6 5"/><path d="M0 45H120" stroke="#ddd" stroke-width="3" stroke-dasharray="6 5"/>'],['quadri','Quadriculado','<path d="M0 20H120M0 40H120M0 60H120M0 80H120M20 0V100M40 0V100M60 0V100M80 0V100M100 0V100" stroke="#cfe0f5" stroke-width="2"/>']];
+$('lvBg').onclick=()=>{$('bgGrid').innerHTML=BGS.map(b=>`<button data-bg="${b[0]}"><svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#fffdf7"/>${b[2]}</svg>${b[1]}</button>`).join('');$('bgDraw').innerHTML=ORDER.filter(i=>!L[i].abc&&i>1).map(i=>`<button data-d="${i}">${full(L[i])}${L[i].t}</button>`).join('');$('bgPick').hidden=false};
+$('bgPick').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target.id==='bgPick')$('bgPick').hidden=true;return}if(b.dataset.bg){LV.bg=b.dataset.bg;LV.draw=-1}else{LV.bg='desenho';LV.draw=+b.dataset.d;lvPush();pctx.clearRect(0,0,LV.w,LV.h)}$('bgPick').hidden=true;lvDrawBg();lvStore()};
+function livre(){$('home').hidden=true;$('lesson').hidden=true;$('sheet').hidden=true;$('livre').hidden=false;$('livre').classList.toggle('canhoto',S.hand==='e');lvTools();lvColors();requestAnimationFrame(()=>{const first=!LV.w;lvSetup();if(first)lvLoad()});speak(`Solte sua criatividade${nm()?', '+nm():''}! Desenhe o que quiser.`)}
+addEventListener('resize',()=>{if(!$('livre').hidden)lvSetup()});
+$('livreBtn').onclick=()=>{location.hash='livre'};
+$('muteBtn').onclick=toggleMute;$('muteHome').onclick=toggleMute;
+
+function route(){const m=location.hash.match(/^#licao-(\d+)$/),f=location.hash.match(/^#folha-([A-Za-z0-9]|c-[a-z]|nome)$/);if(m&&L[m[1]-1])open(m[1]-1);else if(f)sheet(f[1]);else if(location.hash==='#livre')livre();else home()}
 addEventListener('hashchange',route);
-$('heroArt').innerHTML=full(L[18]);
+$('heroArt').innerHTML=full(L[18]);muteUI();
 route();
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
