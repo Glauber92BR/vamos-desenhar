@@ -1,7 +1,7 @@
 // Guarda o app no tablet para abrir rápido e funcionar sem internet.
 // A página principal sempre busca a versão nova primeiro (quando tem internet),
 // então cada atualização no GitHub aparece sozinha.
-const CACHE = 'vamos-desenhar-v3';
+const CACHE = 'vamos-desenhar-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

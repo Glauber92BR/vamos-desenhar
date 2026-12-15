@@ -635,7 +635,11 @@ let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}
 if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
 function pickVoice(){const pt=voices.filter(v=>/^pt/i.test(v.lang));return pt.find(v=>v.name===S.voiceName)||rankV(pt)[0]}
 function rankV(a){const sc=v=>(/pt[-_]BR/i.test(v.lang)?4:0)+(/google|natural|neural|online|network|premium|enhanced/i.test(v.name)?2:0);return[...a].sort((x,y)=>sc(y)-sc(x))}
-function speak(t){if(!S.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=S.rate||.95;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+let lastU=null,spkT=0;
+function speak(t){if(!S.voice||!('speechSynthesis' in window))return;try{const ss=speechSynthesis,go=()=>{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=S.rate||.95;u.pitch=1.05;lastU=u;ss.speak(u)};clearTimeout(spkT);if(ss.speaking||ss.pending){ss.cancel();spkT=setTimeout(go,120)}else go()}catch(e){}}
+/* iPhone/iPad: a voz só é liberada a partir de um toque; o primeiro toque destrava */
+let unlocked=false;const unlock=()=>{if(unlocked||!('speechSynthesis' in window))return;unlocked=true;try{loadV();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);speechSynthesis.resume()}catch(e){}};
+for(const ev of['touchend','pointerup','click'])document.addEventListener(ev,unlock,{capture:true});
 
 /* animação do traço */
 function animate(g){
